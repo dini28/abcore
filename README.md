@@ -17,7 +17,7 @@ Most copy, stats, team members, testimonials, case studies, and legal text are p
 
 ```bash
 pnpm install
-cp .env.example .env.local   # fill in values; local forms still work without Resend
+cp .env.example .env.local   # fill in values; local forms still work without SMTP / Resend
 pnpm dev                     # http://localhost:3000
 ```
 
@@ -46,7 +46,7 @@ Framework flags in [`next.config.ts`](next.config.ts): `cacheComponents: true` a
 | `/privacy`, `/terms`, `/cookies` | Placeholder legal pages (`[PLACEHOLDER - have counsel review]`) |
 | `/sitemap.xml` | Built from `PAGE_LINKS` and `LEGAL_LINKS` in `src/lib/utils.ts` |
 | `/robots.txt` | Allows `/`, disallows `/api/`, points at the sitemap |
-| `POST /api/contact` | Validates the enquiry and sends it through Resend |
+| `POST /api/contact` | Validates the enquiry and sends it through Gmail SMTP |
 | `POST /api/newsletter` | Adds a subscriber to a Resend audience. Hidden honeypot field `website`: a filled value is treated as success and dropped |
 
 App chrome also includes a custom 404 (`src/app/not-found.tsx`), a route error UI (`src/app/error.tsx`), and a loading skeleton (`src/app/loading.tsx`).
@@ -60,15 +60,24 @@ Copy [`.env.example`](.env.example) to `.env.local`. `.env*` files are gitignore
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin for sitemap, Open Graph, JSON-LD, and metadata |
-| `RESEND_API_KEY` | Resend API key (contact form and newsletter) |
+| `SMTP_HOST` | SMTP server. Defaults to `smtp.gmail.com` |
+| `SMTP_PORT` | SMTP port. Defaults to `587` (STARTTLS) |
+| `SMTP_SECURE` | `true` for implicit TLS (port 465). Defaults to `false` |
+| `SMTP_USER` | Gmail / Google Workspace address that authenticates to SMTP |
+| `SMTP_PASS` | Google App Password (not the normal account password) |
 | `CONTACT_TO_EMAIL` | Inbox that receives enquiries |
-| `CONTACT_FROM_EMAIL` | Verified Resend sender. If unset, the API uses `Website <onboarding@resend.dev>` |
+| `CONTACT_FROM_EMAIL` | Sender shown on the enquiry email. If unset, the API uses `AB core Website <SMTP_USER>` |
+| `RESEND_API_KEY` | Resend API key (newsletter) |
 | `RESEND_AUDIENCE_ID` | Resend audience/segment that receives newsletter signups |
 
-When Resend is not configured:
+When SMTP is not configured:
 
-- **Development:** both API routes log the submission and return `{ ok: true }`
-- **Production:** both routes return **500** (`Email service is not configured.`)
+- **Development:** `POST /api/contact` logs the submission and returns `{ ok: true }`
+- **Production:** the route returns **500** (`Email service is not configured.`)
+
+When Resend is not configured, the newsletter route follows the same development / production split.
+
+Gmail SMTP setup: turn on 2-Step Verification, create an [App Password](https://myaccount.google.com/apppasswords), then put the mailbox in `SMTP_USER` and `CONTACT_TO_EMAIL` and the app password in `SMTP_PASS`. Restart `pnpm dev` after editing `.env.local`.
 
 Contact submissions are validated with `contactSchema` in `src/lib/validations.ts` (name, email, company, optional phone, service, message). Invalid JSON returns 400; failed validation returns 422.
 

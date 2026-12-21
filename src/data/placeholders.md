@@ -83,7 +83,7 @@ Paths are relative to the project root (`e:\ABCD\web`).
 
 | Placeholder | Where it lives | Notes |
 | --- | --- | --- |
-| Resend keys and sender | `.env.local` (copy `.env.example`) | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `RESEND_AUDIENCE_ID` |
+| SMTP and newsletter keys | `.env.local` (copy `.env.example`) | `SMTP_USER`, `SMTP_PASS`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL`, `RESEND_API_KEY`, `RESEND_AUDIENCE_ID` |
 | Newsletter blurb "Monthly, no noise" | `src/components/layout/Footer.tsx` | Make sure you actually send monthly |
 
 ## Search tips
