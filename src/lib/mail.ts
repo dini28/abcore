@@ -45,7 +45,7 @@ export function enquiryHtml(d: ContactInput): string {
     <p><strong>Name:</strong> ${escapeHtml(d.name)}</p>
     <p><strong>Email:</strong> ${escapeHtml(d.email)}</p>
     <p><strong>Company:</strong> ${escapeHtml(d.company)}</p>
-    <p><strong>Phone:</strong> ${escapeHtml(d.phone || "—")}</p>
+    <p><strong>Phone:</strong> ${escapeHtml(d.phone || "-")}</p>
     <p><strong>Service:</strong> ${escapeHtml(d.service)}</p>
     <p><strong>Message:</strong></p>
     <p>${escapeHtml(d.message).replace(/\n/g, "<br>")}</p>`;
@@ -70,7 +70,7 @@ export async function sendContactEmail(d: ContactInput, config: SmtpConfig): Pro
       `Name: ${d.name}`,
       `Email: ${d.email}`,
       `Company: ${d.company}`,
-      `Phone: ${d.phone || "—"}`,
+      `Phone: ${d.phone || "-"}`,
       `Service: ${d.service}`,
       "",
       d.message,
