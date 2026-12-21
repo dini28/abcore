@@ -23,7 +23,7 @@ export function BackToTop() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="fixed bottom-6 right-6 z-40 inline-flex size-12 items-center justify-center border border-ink bg-ink text-canvas transition-colors duration-200 hover:bg-canvas hover:text-ink"
+          className="back-to-top fixed bottom-6 right-6 z-40 inline-flex size-12 items-center justify-center border border-ink bg-ink text-canvas transition-colors duration-200 hover:bg-canvas hover:text-ink"
         >
           <ArrowUp aria-hidden className="size-5" />
         </motion.button>

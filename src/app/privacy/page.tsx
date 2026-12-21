@@ -5,7 +5,7 @@ import { privacyPolicy } from "@/data/legal";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How AB core collects, uses, and protects information shared through its website, contact form, and newsletter. Placeholder draft pending legal review.",
+    "How AB core collects, uses, and protects information shared through its website, contact form, and newsletter.",
   alternates: { canonical: "/privacy" },
 };
 

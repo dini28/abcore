@@ -1,9 +1,13 @@
+import Link from "next/link";
+import { CookieSettingsButton } from "@/components/layout/CookieSettingsButton";
 import { Cell, Label, PageHero, SpecGrid } from "@/components/ui/Sheet";
-import { LEGAL_PLACEHOLDER_NOTE, type LegalDoc } from "@/data/legal";
+import { LEGAL_DOCS, type LegalDoc } from "@/data/legal";
 import { SITE } from "@/lib/utils";
 
 /** Readable prose layout for legal copy: contents rail + 70ch column with mono section numbers. */
 export function LegalPage({ doc }: { doc: LegalDoc }) {
+  const related = LEGAL_DOCS.filter((item) => item.slug !== doc.slug);
+
   return (
     <>
       <PageHero eyebrow={doc.eyebrow} title={doc.title}>
@@ -30,13 +34,7 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
 
           <Cell className="px-5 py-10 sm:px-8 sm:py-14">
             <div className="max-w-[70ch]">
-              <p className="border border-ink px-4 py-3 font-mono text-[13px] uppercase leading-snug tracking-[0.08em] text-ink">
-                {LEGAL_PLACEHOLDER_NOTE}
-                <span className="mt-1 block normal-case tracking-normal">
-                  Draft text for layout only. It is not legal advice and must be reviewed before publishing.
-                </span>
-              </p>
-              <p className="label-mono mt-6">Last updated: {doc.updated}</p>
+              <p className="label-mono">Last updated: {doc.updated}</p>
 
               <div className="mt-10 space-y-12">
                 {doc.sections.map((s, i) => (
@@ -54,6 +52,18 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
                 ))}
               </div>
 
+              {doc.slug === "cookies" && (
+                <div className="mt-12 border border-line p-5">
+                  <p className="label-mono">Cookie preference</p>
+                  <p className="mt-3 text-[18px] leading-relaxed text-ink">
+                    Reopen the banner to change whether optional cookies are allowed.
+                  </p>
+                  <div className="mt-5">
+                    <CookieSettingsButton className="inline-flex items-center border border-ink bg-ink px-4 py-2.5 font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-canvas transition-colors duration-200 hover:bg-canvas hover:text-ink" />
+                  </div>
+                </div>
+              )}
+
               <p className="mt-14 border-t border-line pt-6 text-[18px] leading-relaxed text-ink">
                 Questions? Email{" "}
                 <a href={`mailto:${SITE.email}`} className="link-draw">
@@ -61,6 +71,14 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
                 </a>
                 .
               </p>
+
+              <nav aria-label="Related legal pages" className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+                {related.map((item) => (
+                  <Link key={item.slug} href={`/${item.slug}`} className="link-draw">
+                    {item.title}
+                  </Link>
+                ))}
+              </nav>
             </div>
           </Cell>
         </SpecGrid>

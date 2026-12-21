@@ -18,7 +18,7 @@ export const SITE = {
   social: {
     linkedin: "https://www.linkedin.com",
     twitter: "https://twitter.com",
-    github: "https://github.com",
+    instagram: "https://www.instagram.com",
   },
 } as const;
 
