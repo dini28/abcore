@@ -1,0 +1,404 @@
+/* ==========================================================
+   Footer: modular technical spec sheet
+   Tokens come from globals.css (paper, ink, accent, line).
+   ========================================================== */
+.site-footer {
+  --pad: 20px;
+  --ruler: rgba(26, 26, 26, 0.3);
+  position: relative;
+  background: var(--color-paper);
+  border-top: 1px solid var(--color-line);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* Vertical stack of the three sections, hairline between each. */
+.site-footer .sheet {
+  display: grid;
+  gap: 1px;
+  background: var(--color-line-solid);
+}
+
+/* ---------- links: accent + 1px underline drawn left to right ---------- */
+.site-footer .ft-link,
+.site-footer .legal-link .t {
+  color: var(--color-ink);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  padding-bottom: 2px;
+  transition: color 200ms ease, background-size 200ms ease;
+}
+.site-footer .ft-link {
+  display: inline-block;
+  overflow-wrap: anywhere;
+}
+.site-footer .ft-link:hover,
+.site-footer .legal-link:hover .t,
+.site-footer .ft-link:focus-visible {
+  color: var(--color-accent);
+  background-size: 100% 1px;
+}
+.site-footer .ft-link[aria-current="page"] {
+  color: var(--color-accent);
+  background-size: 100% 1px;
+}
+
+/* ---------- main grid (desktop: 5 columns) ---------- */
+.site-footer .grid-main {
+  display: grid;
+  gap: 1px;
+  background: var(--color-line-solid);
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+  grid-template-rows: minmax(300px, auto) minmax(220px, auto);
+  grid-template-areas:
+    "tag  company product resources logo"
+    "subs address contact social    logo";
+}
+
+.site-footer .cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--pad);
+  background: var(--color-paper);
+}
+
+.site-footer .cell--tagline { grid-area: tag; }
+.site-footer .cell--company { grid-area: company; }
+.site-footer .cell--product { grid-area: product; }
+.site-footer .cell--resources { grid-area: resources; }
+.site-footer .cell--logo { grid-area: logo; }
+.site-footer .cell--subscribe { grid-area: subs; }
+.site-footer .cell--address { grid-area: address; }
+.site-footer .cell--social { grid-area: social; }
+
+.site-footer .split {
+  grid-area: contact;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 1px;
+  background: var(--color-line-solid);
+  min-width: 0;
+}
+
+.site-footer .tagline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.site-footer .label {
+  margin: 0 0 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.site-footer .links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.site-footer .links--cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 20px;
+}
+
+.site-footer address { font-style: normal; margin: 0; }
+.site-footer .blurb { margin: 0 0 20px; max-width: 30ch; }
+.site-footer .direction { margin-top: auto; align-self: flex-start; }
+
+/* ---------- subscribe ---------- */
+.site-footer .sub-wrap { margin-top: auto; }
+.site-footer .sub-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--color-line);
+}
+.site-footer .sub-form input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  letter-spacing: inherit;
+  appearance: none;
+}
+.site-footer .sub-form input::placeholder { color: var(--color-muted); opacity: 1; }
+.site-footer .sub-form button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--color-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.site-footer .sub-form button:hover { background: var(--color-ink); color: #fff; }
+.site-footer .sub-form button svg { width: 18px; height: 18px; display: block; }
+.site-footer .form-status {
+  margin: 0 0 8px;
+  font: 400 12px/1.3 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+.site-footer .form-status:empty { display: none; }
+
+/* ---------- logo ---------- */
+.site-footer .cell--logo { display: grid; place-items: center; }
+.site-footer .logo-link { display: block; width: min(270px, 100%); color: var(--color-ink); }
+.site-footer .logo-link svg { display: block; width: 100%; height: auto; }
+
+/* ==========================================================
+   Wordmark band
+   ========================================================== */
+.site-footer .band {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-paper);
+  aspect-ratio: 1440 / 420;
+  min-height: 150px;
+  /* aspect-ratio items are not stretched, so min-height would otherwise widen the band
+     past a 375px viewport (150px * 1440/420 = 514px) */
+  width: 100%;
+  min-width: 0;
+}
+.site-footer .wordmark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: var(--sw, 1);
+  stroke-linejoin: miter;
+  stroke-linecap: butt;
+}
+.site-footer .wordmark .guides { stroke-width: calc(var(--sw, 1) * 0.75); opacity: 0.28; }
+.site-footer .wordmark .guides--rails { stroke-width: calc(var(--sw, 1) * 0.9); opacity: 0.38; }
+.site-footer .wordmark .guides--dash { stroke-dasharray: 5 6; opacity: 0.3; }
+.site-footer .wordmark .ticks { stroke-width: calc(var(--sw, 1) * 0.85); opacity: 0.55; }
+.site-footer .wordmark .wordmark-type {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: calc(var(--sw, 1) * 2.25);
+  stroke-linejoin: round;
+  stroke-linecap: butt;
+  paint-order: stroke;
+}
+
+.site-footer .ruler { position: absolute; pointer-events: none; }
+.site-footer .ruler--top,
+.site-footer .ruler--bottom { left: 0; right: 0; height: 14px; }
+.site-footer .ruler--top {
+  top: 0;
+  background:
+    repeating-linear-gradient(90deg, var(--ruler) 0 1px, transparent 1px 8px) left top / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, var(--ruler) 0 1px, transparent 1px 80px) left top / 100% 14px no-repeat;
+}
+.site-footer .ruler--bottom {
+  bottom: 0;
+  background:
+    repeating-linear-gradient(90deg, var(--ruler) 0 1px, transparent 1px 8px) left bottom / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, var(--ruler) 0 1px, transparent 1px 80px) left bottom / 100% 14px no-repeat;
+}
+.site-footer .ruler--left,
+.site-footer .ruler--right { top: 0; bottom: 0; width: 8px; opacity: 0.5; }
+.site-footer .ruler--left {
+  left: 0;
+  background: repeating-linear-gradient(180deg, var(--ruler) 0 1px, transparent 1px 8px) left top / 6px 100% no-repeat;
+}
+.site-footer .ruler--right {
+  right: 0;
+  background: repeating-linear-gradient(180deg, var(--ruler) 0 1px, transparent 1px 8px) right top / 6px 100% no-repeat;
+}
+
+.site-footer .band .cross { width: 16px; height: 16px; }
+.site-footer .band .cross-tl { top: 22px; left: 22px; }
+.site-footer .band .cross-tr { top: 22px; right: 22px; left: auto; }
+.site-footer .band .cross-bl { bottom: 22px; left: 22px; top: auto; }
+.site-footer .band .cross-br { bottom: 22px; right: 22px; top: auto; left: auto; }
+
+/* Letter reveal: only armed by JS, so no-JS / reduced-motion see the outline. */
+.site-footer .wordmark.is-armed .glyph {
+  clip-path: inset(0 100% 0 0);
+}
+.site-footer .wordmark.is-armed .guides,
+.site-footer .wordmark.is-armed .ticks { opacity: 0; }
+
+.site-footer .wordmark.is-drawn .glyph {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.05s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 55ms);
+}
+.site-footer .wordmark.is-drawn .guides { opacity: 0.28; transition: opacity 600ms ease 1s; }
+.site-footer .wordmark.is-drawn .guides--rails { opacity: 0.38; }
+.site-footer .wordmark.is-drawn .guides--dash { opacity: 0.3; }
+.site-footer .wordmark.is-drawn .ticks { opacity: 0.55; transition: opacity 600ms ease 1s; }
+
+/* ==========================================================
+   Bottom bar
+   ========================================================== */
+.site-footer .bottom {
+  display: grid;
+  grid-template-columns: 2.4fr 3fr;
+  gap: 1px;
+  background: var(--color-line-solid);
+}
+.site-footer .copyright {
+  margin: 0;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  padding: 12px var(--pad);
+  background: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.site-footer .copyright a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .copyright a:hover { color: var(--color-accent); }
+
+.site-footer .legal {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--color-line-solid);
+}
+.site-footer .legal-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 12px var(--pad);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  text-decoration: none;
+  text-align: center;
+}
+
+/* ==========================================================
+   Tablet (< 1024px): 3 columns, logo above the tagline
+   ========================================================== */
+@media (max-width: 1023px) {
+  .site-footer { --pad: 18px; }
+  .site-footer .grid-main {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    grid-template-areas:
+      "logo    logo    logo"
+      "tag     tag     tag"
+      "company product resources"
+      "subs    address contact"
+      "social  social  social";
+  }
+  .site-footer .cell--logo { min-height: 280px; }
+  .site-footer .cell--tagline { min-height: 180px; }
+  .site-footer .cell--company,
+  .site-footer .cell--product,
+  .site-footer .cell--resources { min-height: 200px; }
+  .site-footer .cell--subscribe,
+  .site-footer .cell--address { min-height: 240px; }
+  .site-footer .cell--social { min-height: 160px; }
+  .site-footer .bottom { grid-template-columns: 1fr; }
+  .site-footer .split .ft-link { font-size: 15px; }
+}
+
+/* ==========================================================
+   Mobile (< 640px): single column, hairlines kept
+   ========================================================== */
+@media (max-width: 639px) {
+  .site-footer .grid-main {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "logo"
+      "tag"
+      "company"
+      "product"
+      "resources"
+      "subs"
+      "address"
+      "contact"
+      "social";
+  }
+  .site-footer .cell--logo { min-height: 240px; }
+  .site-footer .cell--tagline,
+  .site-footer .cell--company,
+  .site-footer .cell--product,
+  .site-footer .cell--resources,
+  .site-footer .cell--subscribe,
+  .site-footer .cell--address,
+  .site-footer .cell--social { min-height: 0; }
+  .site-footer .cell--tagline { padding-bottom: 28px; }
+  .site-footer .cell--address address { margin-bottom: 28px; }
+  .site-footer .blurb { margin-bottom: 28px; }
+  .site-footer .split { grid-template-rows: auto auto; }
+  .site-footer .split .cell { min-height: 0; }
+  .site-footer .split .ft-link { font-size: inherit; }
+
+  .site-footer .ruler--top,
+  .site-footer .ruler--bottom { height: 8px; }
+  .site-footer .ruler--top { background-size: 100% 4px, 100% 8px; }
+  .site-footer .ruler--bottom { background-size: 100% 4px, 100% 8px; }
+  .site-footer .band .cross { width: 10px; height: 10px; }
+  .site-footer .band .cross-tl { top: 12px; left: 12px; }
+  .site-footer .band .cross-tr { top: 12px; right: 12px; }
+  .site-footer .band .cross-bl { bottom: 12px; left: 12px; }
+  .site-footer .band .cross-br { bottom: 12px; right: 12px; }
+
+  .site-footer .legal { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================
+   Reduced motion
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .site-footer .ft-link,
+  .site-footer .legal-link .t,
+  .site-footer .sub-form button { transition: none; }
+  .site-footer .wordmark .glyph,
+  .site-footer .wordmark .guides,
+  .site-footer .wordmark .ticks {
+    animation: none !important;
+    transition: none !important;
+    clip-path: none;
+  }
+  .site-footer .wordmark .ticks { opacity: 0.55; }
+  .site-footer .wordmark .guides { opacity: 0.28; }
+  .site-footer .wordmark .guides--rails { opacity: 0.38; }
+  .site-footer .wordmark .guides--dash { opacity: 0.3; stroke-dasharray: 5 6; }
+}

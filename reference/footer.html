@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meridian — Footer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Inter+Tight:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================
+       TOKENS
+       ========================================================== */
+    :root {
+      --paper: #F5F4EE;
+      --ink: #1A1A1A;
+      --accent: #F04E23;                      /* active / hover links only */
+
+      --line: rgba(26, 26, 26, 0.25);         /* the 1px hairline */
+      /* Same hairline, pre-blended onto paper. Used for the 1px grid gaps so
+         shared edges never double up (two translucent borders would read darker). */
+      --line-solid: color-mix(in srgb, var(--ink) 25%, var(--paper));
+
+      /* Labels: 70% ink only reaches ~6.1:1 on this paper. 76% clears 7:1. */
+      --ink-label: color-mix(in srgb, var(--ink) 76%, var(--paper));
+
+      --font-sans: "Inter Tight", "Instrument Sans", "Neue Montreal", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+      --pad: 20px;
+      --ruler: rgba(26, 26, 26, 0.3);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    /* Demo stub so there is something to scroll past. Delete in your site. */
+    .demo {
+      min-height: 90vh;
+      display: grid;
+      place-items: center;
+      font: 400 13px/1 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ==========================================================
+       FOOTER SHELL
+       ========================================================== */
+    .site-footer {
+      position: relative;
+      isolation: isolate;
+      max-width: 1600px;
+      margin-inline: auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    /* Paper grain: SVG fractal noise at ~3.5% opacity, laid over everything. */
+    .site-footer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 2.2 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
+
+    /* Vertical stack of the three sections, hairline between each. */
+    .sheet {
+      display: grid;
+      gap: 1px;
+      background: var(--line-solid);
+    }
+
+    /* ==========================================================
+       FOCUS
+       ========================================================== */
+    .site-footer a:focus-visible,
+    .site-footer button:focus-visible,
+    .site-footer input:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================
+       LINKS: accent colour + 1px underline drawn left to right
+       ========================================================== */
+    .link,
+    .legal-link .t {
+      color: var(--ink);
+      text-decoration: none;
+      background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+      padding-bottom: 2px;
+      transition: color 200ms ease, background-size 200ms ease;
+    }
+    .link { display: inline-block; overflow-wrap: anywhere; }
+
+    .link:hover,
+    .legal-link:hover .t {
+      color: var(--accent);
+      background-size: 100% 1px;
+    }
+    .link:focus-visible { color: var(--accent); background-size: 100% 1px; }
+
+    /* Current page: accent + a standing underline, so it isn't colour-only. */
+    .link[aria-current="page"] {
+      color: var(--accent);
+      background-size: 100% 1px;
+    }
+
+    /* ==========================================================
+       MAIN GRID (desktop: 5 columns)
+       ========================================================== */
+    .grid {
+      display: grid;
+      gap: 1px;
+      background: var(--line-solid);
+      grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr;
+      grid-template-rows: minmax(300px, auto) minmax(220px, auto);
+      grid-template-areas:
+        "tag  company product resources logo"
+        "subs address contact social    logo";
+    }
+
+    .cell {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: var(--pad);
+      background: var(--paper);
+    }
+
+    .cell--tagline   { grid-area: tag; }
+    .cell--company   { grid-area: company; }
+    .cell--product   { grid-area: product; }
+    .cell--resources { grid-area: resources; }
+    .cell--logo      { grid-area: logo; }
+    .cell--subscribe { grid-area: subs; }
+    .cell--address   { grid-area: address; }
+    .cell--social    { grid-area: social; }
+
+    /* Contact column: two stacked cells divided by a horizontal rule. */
+    .split {
+      grid-area: contact;
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 1px;
+      background: var(--line-solid);
+      min-width: 0;
+    }
+
+    /* ---------- type roles ---------- */
+    .tagline {
+      margin: 0;
+      font-weight: 700;
+      font-size: clamp(28px, 3vw, 44px);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .label {
+      margin: 0 0 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-label);
+    }
+
+    .links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .links--cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 20px;
+    }
+
+    address { font-style: normal; margin: 0; }
+    .blurb { margin: 0 0 20px; max-width: 30ch; }
+
+    .direction { margin-top: auto; align-self: flex-start; }
+
+    /* ---------- subscribe ---------- */
+    .sub-form {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);   /* the input's own top border */
+    }
+    .sub-form input {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      letter-spacing: inherit;
+      appearance: none;
+    }
+    .sub-form input::placeholder { color: var(--ink-label); opacity: 1; }
+
+    .sub-form button {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      margin: 0;
+      padding: 0;
+      border: 1px solid var(--ink);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    .sub-form button:hover { background: var(--ink); color: #fff; }
+    .sub-form button svg { width: 18px; height: 18px; display: block; }
+
+    .form-status {
+      margin: 0 0 8px;
+      font: 400 12px/1.3 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .form-status:empty { display: none; }
+    .sub-wrap { margin-top: auto; }
+    .sub-wrap .sub-form { margin-top: 0; }
+
+    /* ---------- logo ---------- */
+    .cell--logo { display: grid; place-items: center; }
+    .logo-link { display: block; width: min(270px, 100%); color: var(--ink); }
+    .logo-link svg { display: block; width: 100%; height: auto; }
+
+    /* ==========================================================
+       WORDMARK BAND
+       ========================================================== */
+    .band {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+      aspect-ratio: 1440 / 420;      /* 420px tall at 1440px wide, scales with width */
+      min-height: 150px;
+    }
+    .wordmark {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: var(--sw, 1);    /* JS keeps this at 1 screen pixel */
+      stroke-linejoin: miter;
+      stroke-linecap: butt;
+    }
+    .wordmark .guides      { stroke-width: calc(var(--sw, 1) * 0.75); opacity: 0.32; }
+    .wordmark .guides--dash{ stroke-dasharray: 6 5; opacity: 0.4; }
+    .wordmark .ticks       { stroke-width: calc(var(--sw, 1) * 0.9); }
+
+    /* Ruler ticks: 1px lines every 8px at 30% */
+    .ruler { position: absolute; pointer-events: none; }
+    .ruler--top, .ruler--bottom { left: 0; right: 0; height: 14px; }
+    .ruler--top {
+      top: 0;
+      background:
+        repeating-linear-gradient(90deg, var(--ruler) 0 1px, transparent 1px 8px) left top / 100% 7px no-repeat,
+        repeating-linear-gradient(90deg, var(--ruler) 0 1px, transparent 1px 80px) left top / 100% 14px no-repeat;
+    }
+    .ruler--bottom {
+      bottom: 0;
+      background:
+        repeating-linear-gradient(90deg, var(--ruler) 0 1px, transparent 1px 8px) left bottom / 100% 7px no-repeat,
+        repeating-linear-gradient(90deg, var(--ruler) 0 1px, transparent 1px 80px) left bottom / 100% 14px no-repeat;
+    }
+    .ruler--left, .ruler--right { top: 0; bottom: 0; width: 8px; opacity: 0.5; }
+    .ruler--left {
+      left: 0;
+      background: repeating-linear-gradient(180deg, var(--ruler) 0 1px, transparent 1px 8px) left top / 6px 100% no-repeat;
+    }
+    .ruler--right {
+      right: 0;
+      background: repeating-linear-gradient(180deg, var(--ruler) 0 1px, transparent 1px 8px) right top / 6px 100% no-repeat;
+    }
+
+    /* Corner crosshairs */
+    .cross { position: absolute; width: 16px; height: 16px; pointer-events: none; }
+    .cross::before, .cross::after { content: ""; position: absolute; background: var(--ink); }
+    .cross::before { left: 0; right: 0; top: 50%; height: 1px; }
+    .cross::after  { top: 0; bottom: 0; left: 50%; width: 1px; }
+    .cross--tl { top: 22px;    left: 22px; }
+    .cross--tr { top: 22px;    right: 22px; }
+    .cross--bl { bottom: 22px; left: 22px; }
+    .cross--br { bottom: 22px; right: 22px; }
+
+    /* Stroke-draw animation. Only armed by JS, so no-JS and reduced-motion
+       users simply see the finished outline. */
+    .wordmark.is-armed .glyph {
+      stroke-dasharray: var(--len);
+      stroke-dashoffset: var(--len);
+    }
+    .wordmark.is-armed .guides,
+    .wordmark.is-armed .ticks { opacity: 0; }
+
+    .wordmark.is-drawn .glyph {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1.2s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 55ms);
+    }
+    .wordmark.is-drawn .guides       { opacity: 0.32; transition: opacity 600ms ease 1s; }
+    .wordmark.is-drawn .guides--dash { opacity: 0.4; }
+    .wordmark.is-drawn .ticks        { opacity: 1;    transition: opacity 600ms ease 1s; }
+
+    /* ==========================================================
+       BOTTOM BAR
+       ========================================================== */
+    .bottom {
+      display: grid;
+      grid-template-columns: 2.4fr 3fr;
+      gap: 1px;
+      background: var(--line-solid);
+    }
+    .copyright {
+      margin: 0;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      padding: 12px var(--pad);
+      background: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .copyright a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+    .copyright a:hover { color: var(--accent); }
+
+    .legal {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line-solid);
+    }
+    .legal-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60px;
+      padding: 12px var(--pad);
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      text-align: center;
+    }
+
+    /* ==========================================================
+       TABLET  (< 1024px): 3 columns, logo above tagline
+       ========================================================== */
+    @media (max-width: 1023px) {
+      :root { --pad: 18px; }
+
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: none;
+        grid-auto-rows: auto;
+        grid-template-areas:
+          "logo    logo    logo"
+          "tag     tag     tag"
+          "company product resources"
+          "subs    address contact"
+          "social  social  social";
+      }
+      .cell--logo      { min-height: 280px; }
+      .cell--tagline   { min-height: 180px; }
+      .cell--company,
+      .cell--product,
+      .cell--resources { min-height: 200px; }
+      .cell--subscribe,
+      .cell--address   { min-height: 240px; }
+      .cell--social    { min-height: 160px; }
+
+      .bottom { grid-template-columns: 1fr; }
+      .split .link { font-size: 15px; }   /* keeps emails on one line in 3-col cells */
+    }
+
+    /* ==========================================================
+       MOBILE  (< 640px): single column, hairlines kept
+       ========================================================== */
+    @media (max-width: 639px) {
+      .grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "logo"
+          "tag"
+          "company"
+          "product"
+          "resources"
+          "subs"
+          "address"
+          "contact"
+          "social";
+      }
+      .cell--logo { min-height: 240px; }
+      .cell--tagline,
+      .cell--company,
+      .cell--product,
+      .cell--resources,
+      .cell--subscribe,
+      .cell--address,
+      .cell--social { min-height: 0; }
+
+      .cell--tagline { padding-bottom: 28px; }
+      .cell--address address { margin-bottom: 28px; }
+      .blurb { margin-bottom: 28px; }
+
+      .split { grid-template-rows: auto auto; }
+      .split .cell { min-height: 0; }
+
+      .ruler--top, .ruler--bottom { height: 8px; }
+      .ruler--top    { background-size: 100% 4px, 100% 8px; }
+      .ruler--bottom { background-size: 100% 4px, 100% 8px; }
+      .cross { width: 10px; height: 10px; }
+      .cross--tl { top: 12px; left: 12px; }
+      .cross--tr { top: 12px; right: 12px; }
+      .cross--bl { bottom: 12px; left: 12px; }
+      .cross--br { bottom: 12px; right: 12px; }
+
+      .legal { grid-template-columns: 1fr; }
+      .split .link { font-size: inherit; }
+    }
+
+    /* ==========================================================
+       REDUCED MOTION
+       ========================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      .link, .legal-link .t, .sub-form button { transition: none; }
+      .wordmark .glyph,
+      .wordmark .guides,
+      .wordmark .ticks {
+        animation: none !important;
+        transition: none !important;
+        stroke-dasharray: none;
+        stroke-dashoffset: 0;
+        opacity: initial;
+      }
+      .wordmark .guides       { opacity: 0.32; }
+      .wordmark .guides--dash { opacity: 0.4; stroke-dasharray: 6 5; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Demo content so the wordmark has something to scroll in from. Remove. -->
+  <main class="demo" id="top">Page content</main>
+
+  <footer class="site-footer" data-footer>
+    <div class="sheet">
+
+      <!-- ========== ROW 1 + ROW 2: spec grid ========== -->
+      <div class="grid">
+
+        <div class="cell cell--tagline">
+          <p class="tagline">Cloud, AI, and software that ships</p>
+        </div>
+
+        <nav class="cell cell--company" aria-label="Company">
+          <h2 class="label">Company</h2>
+          <ul class="links">
+            <li><a class="link" href="/" aria-current="page">Home</a></li>
+            <li><a class="link" href="/about">About us</a></li>
+            <li><a class="link" href="/contact">Contact us</a></li>
+          </ul>
+        </nav>
+
+        <nav class="cell cell--product" aria-label="Product">
+          <h2 class="label">Product</h2>
+          <ul class="links">
+            <li><a class="link" href="#">Product 1</a></li>
+            <li><a class="link" href="#">Product 2</a></li>
+            <li><a class="link" href="#">Pricing</a></li>
+          </ul>
+        </nav>
+
+        <nav class="cell cell--resources" aria-label="Resources">
+          <h2 class="label">Resources</h2>
+          <ul class="links">
+            <li><a class="link" href="#">Insights</a></li>
+            <li><a class="link" href="#">Practices</a></li>
+            <li><a class="link" href="#">Workflows</a></li>
+          </ul>
+        </nav>
+
+        <!-- Logo: your ring mark, redrawn as line art. Swap the SVG contents for any mark. -->
+        <div class="cell cell--logo">
+          <a class="logo-link" href="/" aria-label="Meridian, home">
+            <svg viewBox="0 0 270 270" fill="none" stroke="currentColor" aria-hidden="true" focusable="false">
+              <g stroke-width="1.5">
+                <circle cx="135" cy="135" r="112"/>
+                <circle cx="135" cy="135" r="70" stroke-width="1.25"/>
+                <circle cx="135" cy="135" r="25"/>
+              </g>
+              <!-- axes -->
+              <path d="M10 135H260M135 10V260" stroke-width="0.75" opacity="0.5"/>
+              <!-- tick ring: 72 minor + 12 major, drawn as dashed strokes -->
+              <circle cx="135" cy="135" r="117" pathLength="72" stroke-width="10" stroke-dasharray="0.1 0.9" stroke-dashoffset="0.05"/>
+              <circle cx="135" cy="135" r="121" pathLength="12" stroke-width="18" stroke-dasharray="0.03 0.97" stroke-dashoffset="0.015"/>
+              <circle cx="135" cy="135" r="3" fill="currentColor" stroke="none"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="cell cell--subscribe">
+          <h2 class="label">Subscribe</h2>
+          <p class="blurb">Field notes on cloud, AI, and shipping software. Monthly, no noise.</p>
+
+          <div class="sub-wrap">
+            <p class="form-status" id="ft-status" role="status" aria-live="polite"></p>
+            <!-- action="#": point this at your newsletter endpoint -->
+            <form class="sub-form" action="#" method="post" novalidate>
+              <label class="sr-only" for="ft-email">Email address</label>
+              <input id="ft-email" name="email" type="email" placeholder="Enter your email" autocomplete="email" required>
+              <button type="submit" aria-label="Subscribe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false">
+                  <path d="M3 12h17M13 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="cell cell--address">
+          <h2 class="label">Address</h2>
+          <address>
+            120 Kearny Street, Suite 800<br>
+            San Francisco, CA 94108
+          </address>
+          <a class="link direction" href="https://maps.google.com/?q=120+Kearny+Street+San+Francisco+CA+94108" target="_blank" rel="noopener noreferrer">Direction</a>
+        </div>
+
+        <div class="split">
+          <div class="cell">
+            <h2 class="label">New business</h2>
+            <a class="link" href="mailto:new@meridian.example">new@meridian.example</a>
+          </div>
+          <div class="cell">
+            <h2 class="label">General inquiries</h2>
+            <a class="link" href="mailto:hello@meridian.example">hello@meridian.example</a>
+          </div>
+        </div>
+
+        <nav class="cell cell--social" aria-label="Social">
+          <h2 class="label">Social</h2>
+          <ul class="links links--cols">
+            <li><a class="link" href="#">Website</a></li>
+            <li><a class="link" href="https://dribbble.com" target="_blank" rel="noopener noreferrer">Dribbble</a></li>
+            <li><a class="link" href="https://thefwa.com" target="_blank" rel="noopener noreferrer">FWA</a></li>
+            <li><a class="link" href="https://www.awwwards.com" target="_blank" rel="noopener noreferrer">Awwwards</a></li>
+            <li><a class="link" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a class="link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- ========== WORDMARK BAND ========== -->
+      <div class="band">
+        <span class="ruler ruler--top" aria-hidden="true"></span>
+        <span class="ruler ruler--bottom" aria-hidden="true"></span>
+        <span class="ruler ruler--left" aria-hidden="true"></span>
+        <span class="ruler ruler--right" aria-hidden="true"></span>
+        <span class="cross cross--tl" aria-hidden="true"></span>
+        <span class="cross cross--tr" aria-hidden="true"></span>
+        <span class="cross cross--bl" aria-hidden="true"></span>
+        <span class="cross cross--br" aria-hidden="true"></span>
+
+        <svg class="wordmark" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="wm-title">
+          <title id="wm-title">Meridian</title>
+          <defs>
+            <path id="tick" d="M-6 0H6M0 -6V6"/>
+          </defs>
+
+          <!-- construction lines: solid horizontals -->
+          <path class="guides" d="M20 70H1420M20 140H1420M20 210H1420M20 280H1420M20 350H1420"/>
+          <!-- construction lines: dashed verticals, A / M / N diagonals, D bowl circle -->
+          <g class="guides guides--dash">
+            <path d="M49 30V390M149 30V390M249 30V390M281 30V390M431 30V390M463 30V390M623 30V390M655 30V390M699 30V390M731 30V390M891 30V390M923 30V390M967 30V390M999 30V390M1094 30V390M1189 30V390M1221 30V390M1306 30V390M1391 30V390"/>
+            <path d="M988.7 390L1081.3 30M1199.3 390L1106.7 30M79.7 30L235.6 390M218.3 30L62.4 390M1249.5 30L1407 390"/>
+            <circle cx="751" cy="210" r="140"/>
+          </g>
+
+          <!-- letters: outline only (fill none), 1px stroke -->
+          <g class="glyphs">
+            <!-- M -->
+            <path class="glyph" style="--i:0" transform="translate(49 0)"
+              d="M0,350 V70 H48 L100,190 L152,70 H200 V350 H158 V166 L100,300 L42,166 V350 Z"/>
+            <!-- E -->
+            <path class="glyph" style="--i:1" transform="translate(281 0)"
+              d="M0,350 V70 H150 V114 H44 V186 H130 V230 H44 V306 H150 V350 Z"/>
+            <!-- R -->
+            <path class="glyph" style="--i:2" transform="translate(463 0)"
+              d="M0,350 V70 H100 C140,70 160,95 160,135 C160,175 140,200 106,206 L160,350 H112 L62,214 H44 V350 Z M44,114 V170 H98 C114,170 118,156 118,140 C118,124 114,114 98,114 Z"/>
+            <!-- I -->
+            <path class="glyph" style="--i:3" transform="translate(655 0)"
+              d="M0,70 H44 V350 H0 Z"/>
+            <!-- D -->
+            <path class="glyph" style="--i:4" transform="translate(731 0)"
+              d="M0,350 V70 H88 C132,70 160,110 160,160 V260 C160,310 132,350 88,350 Z M44,114 H84 C108,114 116,134 116,162 V258 C116,286 108,306 84,306 H44 Z"/>
+            <!-- I -->
+            <path class="glyph" style="--i:5" transform="translate(923 0)"
+              d="M0,70 H44 V350 H0 Z"/>
+            <!-- A -->
+            <path class="glyph" style="--i:6" transform="translate(999 0)"
+              d="M0,350 L72,70 H118 L190,350 H144 L123.4,270 H66.6 L46,350 Z M95,159 L112,226 H78 Z"/>
+            <!-- N -->
+            <path class="glyph" style="--i:7" transform="translate(1221 0)"
+              d="M0,350 V70 H46 L124,248 V70 H170 V350 H124 L46,172 V350 Z"/>
+          </g>
+
+          <!-- tick marks at stroke endpoints -->
+          <g class="ticks">
+            <use href="#tick" x="49"   y="70"/>  <use href="#tick" x="49"   y="350"/>
+            <use href="#tick" x="249"  y="70"/>  <use href="#tick" x="249"  y="350"/>
+            <use href="#tick" x="281"  y="70"/>  <use href="#tick" x="281"  y="350"/>
+            <use href="#tick" x="431"  y="70"/>  <use href="#tick" x="431"  y="350"/>
+            <use href="#tick" x="463"  y="70"/>  <use href="#tick" x="463"  y="350"/>
+            <use href="#tick" x="623"  y="350"/>
+            <use href="#tick" x="655"  y="70"/>  <use href="#tick" x="699"  y="70"/>
+            <use href="#tick" x="655"  y="350"/> <use href="#tick" x="699"  y="350"/>
+            <use href="#tick" x="731"  y="70"/>  <use href="#tick" x="731"  y="350"/>
+            <use href="#tick" x="923"  y="70"/>  <use href="#tick" x="967"  y="70"/>
+            <use href="#tick" x="923"  y="350"/> <use href="#tick" x="967"  y="350"/>
+            <use href="#tick" x="999"  y="350"/> <use href="#tick" x="1045" y="350"/>
+            <use href="#tick" x="1143" y="350"/> <use href="#tick" x="1189" y="350"/>
+            <use href="#tick" x="1071" y="70"/>  <use href="#tick" x="1117" y="70"/>
+            <use href="#tick" x="1221" y="70"/>  <use href="#tick" x="1221" y="350"/>
+            <use href="#tick" x="1391" y="70"/>  <use href="#tick" x="1391" y="350"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- ========== BOTTOM BAR ========== -->
+      <div class="bottom">
+        <p class="copyright">
+          ©2026 Meridian. All rights reserved. Concept crafted by&nbsp;<a href="#">Studio North</a>
+        </p>
+        <nav class="legal" aria-label="Legal">
+          <a class="legal-link" href="#"><span class="t">Privacy Policy</span></a>
+          <a class="legal-link" href="#"><span class="t">Terms &amp; Conditions</span></a>
+          <a class="legal-link" href="#"><span class="t">Cookie Policy</span></a>
+        </nav>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const footer = document.querySelector('[data-footer]');
+      if (!footer) return;
+
+      /* ---------- Wordmark: 1px stroke + draw-in on scroll ---------- */
+      const svg = footer.querySelector('.wordmark');
+      const glyphs = svg.querySelectorAll('.glyph');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      // Keep the stroke at 1 screen pixel however far the viewBox is scaled.
+      const syncStroke = () => {
+        const vb = svg.viewBox.baseVal;
+        const box = svg.getBoundingClientRect();
+        if (!box.width || !vb.width) return;
+        const scale = Math.min(box.width / vb.width, box.height / vb.height);
+        svg.style.setProperty('--sw', (1 / scale).toFixed(3));
+      };
+      syncStroke();
+      if ('ResizeObserver' in window) new ResizeObserver(syncStroke).observe(svg);
+      else window.addEventListener('resize', syncStroke);
+
+      glyphs.forEach((g) => {
+        g.style.setProperty('--len', Math.ceil(g.getTotalLength()) + 2);
+      });
+
+      let observer = null;
+      const reveal = () => svg.classList.add('is-drawn');
+
+      const arm = () => {
+        if (reduceMotion.matches) return;
+        svg.classList.add('is-armed');
+        if (!('IntersectionObserver' in window)) { reveal(); return; }
+        observer = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            // Double rAF so the armed (hidden) state paints before the transition starts.
+            requestAnimationFrame(() => requestAnimationFrame(reveal));
+            observer.disconnect();
+          }
+        }, { threshold: 0.35 });
+        observer.observe(svg);
+      };
+
+      arm();
+      reduceMotion.addEventListener?.('change', () => {
+        if (reduceMotion.matches) {
+          observer && observer.disconnect();
+          svg.classList.remove('is-armed', 'is-drawn');
+        }
+      });
+
+      /* ---------- Subscribe form (demo handler) ---------- */
+      const form = footer.querySelector('.sub-form');
+      const status = footer.querySelector('#ft-status');
+      form.addEventListener('submit', (e) => {
+        const email = form.elements.email;
+        if (!email.checkValidity()) {
+          e.preventDefault();
+          status.textContent = 'Enter a valid email address.';
+          email.focus();
+          return;
+        }
+        // Remove preventDefault and set the form's action to post to your provider.
+        e.preventDefault();
+        status.textContent = 'Thanks, you are on the list.';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

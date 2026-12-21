@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The Lantern Quarterly — an independent journal of long-form essays on slow reading, craft and attention, printed in black ink.">
+<title>The Lantern Quarterly — Long-form essays, set slowly</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400..700;1,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   BLACK INK ON PAPER — design tokens
+   ========================================================================== */
+:root {
+  --paper: #F6F2E9;
+  --desk:  #E9E3D6;
+  --ink:   #111111;
+  --white: #FFFFFF;
+
+  --hair: 1px;                      /* hairline rule weight */
+  --rule: 1px solid var(--ink);
+  --hairline: var(--hair) solid var(--ink);
+
+  --font-display: "Playfair Display", "Cormorant Garamond", "Didot", "Bodoni 72", Georgia, "Times New Roman", serif;
+  --font-body:    "Lora", "EB Garamond", Georgia, "Times New Roman", serif;
+  --font-label:   "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+  --font-orn:     "Segoe UI Symbol", "Noto Sans Symbols 2", "Apple Symbols", "DejaVu Sans", serif;
+
+  --pad: clamp(1.1rem, 4.2vw, 3.75rem);   /* inner margin of the sheet */
+  --ease: cubic-bezier(.2, .65, .2, 1);
+}
+
+@media (min-resolution: 2dppx) { :root { --hair: .5px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(1.125rem, 1.05rem + .3vw, 1.25rem);   /* 18–20px */
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper grain: fractal noise tiled over everything at ~4% */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: .04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+::selection { background: var(--ink); color: var(--white); }
+
+img { max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+/* ---- Focus: 2px black, offset ---- */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 200;
+  padding: .6rem 1rem;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-label);
+  font-size: .8rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.skip-link:focus { top: 1rem; outline-color: var(--ink); outline-offset: 3px; }
+
+/* ==========================================================================
+   THE SHEET
+   ========================================================================== */
+.sheet {
+  position: relative;
+  width: min(1100px, calc(100% - clamp(1rem, 6vw, 6rem)));
+  margin: clamp(.5rem, 3.5vw, 3.5rem) auto;
+  padding: 0 var(--pad);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow:
+    inset 0 0 90px rgba(17, 17, 17, .08),
+    inset 0 0 14px rgba(17, 17, 17, .06),
+    0 1px 2px rgba(17, 17, 17, .25),
+    0 18px 40px -12px rgba(17, 17, 17, .28);
+}
+
+/* inner hairline frame, like a printed page border */
+.sheet::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: var(--hairline);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   LABEL / METADATA STYLE
+   ========================================================================== */
+.label {
+  font-family: var(--font-label);
+  font-size: .78rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   MASTHEAD
+   ========================================================================== */
+.masthead {
+  padding-top: clamp(1.6rem, 4vw, 3rem);
+  text-align: center;
+}
+
+.masthead-meta {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: .7rem;
+  border-bottom: var(--hairline);
+}
+.masthead-meta .left  { text-align: left; }
+.masthead-meta .right { text-align: right; }
+
+.site-title {
+  margin: clamp(1rem, 3vw, 2rem) 0 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 9.2vw, 6.4rem);
+  line-height: .95;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.tagline {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .9rem;
+  margin: 1rem 0 clamp(1rem, 2.5vw, 1.6rem);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+  line-height: 1.3;
+}
+.tagline .orn { font-style: normal; font-size: .9em; }
+
+/* thick + hairline double rule */
+.rule-double {
+  border-top: 3px solid var(--ink);
+  height: 0;
+}
+.rule-double::after {
+  content: "";
+  display: block;
+  margin-top: 3px;
+  border-top: 1px solid var(--ink);
+}
+
+.orn {
+  font-family: var(--font-orn);
+  font-variant-emoji: text;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   NAVIGATION  (sticky, gains a bottom rule on scroll)
+   ========================================================================== */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  margin-top: .85rem;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.site-nav::after {                      /* the extra rule that appears on scroll */
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -6px;
+  height: 4px;
+  background: var(--paper);
+  border-top: 1px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  opacity: 0;
+  transition: opacity .35s var(--ease);
+  pointer-events: none;
+}
+.site-nav.is-stuck::after { opacity: 1; }
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 clamp(1rem, 3.8vw, 3rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.site-nav a {
+  display: inline-block;
+  padding: .8rem .15rem;
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - .55rem) / 0% 2px no-repeat;
+  transition: background-size .35s var(--ease);
+}
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-nav a[aria-current="location"] {
+  background-size: 100% 2px;
+}
+
+/* ==========================================================================
+   SECTIONS, ORNAMENTS, FOLIOS
+   ========================================================================== */
+main > section,
+footer {
+  scroll-margin-top: 4.2rem;
+}
+
+.section { padding-top: clamp(1.8rem, 4.5vw, 3.5rem); }
+
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: clamp(1.8rem, 4vw, 3rem) 0 0;
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  flex: 1;
+  border-top: var(--hairline);
+}
+.ornament .orn { font-size: 1.45rem; }
+
+.folio {
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  text-align: center;
+  font-family: var(--font-label);
+  font-size: .8rem;
+  letter-spacing: .32em;
+  padding-bottom: .2rem;
+}
+
+/* ==========================================================================
+   HERO — 12-col grid
+   ========================================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 2rem;
+  align-items: stretch;
+}
+
+.hero-main { grid-column: 1 / span 8; }
+.hero-side {
+  grid-column: 9 / span 4;
+  margin-left: -1rem;
+  padding-left: 1.5rem;
+  border-left: var(--hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.kicker { display: block; margin-bottom: 1rem; }
+
+.hero h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 6.4vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.hero h2 em { font-weight: 500; font-style: italic; letter-spacing: -.02em; }
+
+.hero-side p { margin: 0 0 1.25rem; }
+.hero-side .lede {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25em;
+  line-height: 1.45;
+}
+
+.byline {
+  display: block;
+  padding-top: .75rem;
+  margin-top: 1.25rem;
+  border-top: var(--hairline);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .9rem 1.5rem;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color .3s var(--ease), color .3s var(--ease);
+}
+.btn .arrow { transition: transform .3s var(--ease); }
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--white); }
+.btn:hover .arrow, .btn:focus-visible .arrow { transform: translateX(5px); }
+
+/* ==========================================================================
+   ESSAY — newspaper columns
+   ========================================================================== */
+.sec-head {
+  text-align: center;
+  max-width: 46rem;
+  margin: 0 auto clamp(1.5rem, 3.5vw, 2.5rem);
+}
+.sec-head h2 {
+  margin: .35rem 0 .6rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.sec-head .deck {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2em;
+  line-height: 1.45;
+}
+.sec-head .byline { border-top: 0; padding-top: 0; margin-top: 1rem; }
+
+.columns {
+  column-count: 3;
+  column-gap: 2.75rem;
+  column-rule: var(--hairline);
+  font-size: 1.125rem;       /* 18px inside narrow columns */
+}
+.columns p { margin: 0; }
+.columns p + p { text-indent: 1.5em; }
+.columns h3 {
+  margin: 1.3rem 0 .5rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  break-after: avoid;
+}
+.columns h3 + p { text-indent: 0; }
+
+@media (min-width: 721px) {
+  .columns p {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 6 3 3;
+  }
+}
+
+/* Drop cap */
+.dropcap::first-letter {
+  float: left;
+  margin: .06em .1em -.05em 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 4.9em;
+  line-height: .78;
+}
+
+/* Pull quote between thick and thin rules */
+.pullquote {
+  margin: clamp(2rem, 4.5vw, 3.25rem) auto;
+  padding: clamp(1.1rem, 2.5vw, 1.7rem) clamp(0rem, 4vw, 3rem);
+  max-width: 52rem;
+  text-align: center;
+  border-top: 6px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.pullquote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.1vw, 2.5rem);
+  line-height: 1.22;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+.pullquote footer { margin-top: 1rem; }
+
+/* Halftone figure */
+.plate {
+  margin: 0 0 1.4rem;
+  break-inside: avoid;
+}
+.plate img {
+  display: block;
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+.plate figcaption {
+  margin-top: .6rem;
+  padding-top: .55rem;
+  border-top: var(--hairline);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.plate figcaption .label { display: block; margin-bottom: .2rem; }
+
+/* ==========================================================================
+   FEATURES — 3-up cards
+   ========================================================================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color .35s var(--ease), color .35s var(--ease);
+}
+.card:hover,
+.card:focus-visible {
+  background: var(--ink);
+  color: var(--white);
+  z-index: 2;
+}
+.card .num {
+  display: block;
+  margin-bottom: 1rem;
+  padding-bottom: .8rem;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 3.4rem;
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.card h3 {
+  margin: 0 0 .75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.3vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.card p { margin: 0 0 1.5rem; font-size: 1.05rem; line-height: 1.6; }
+.card .more {
+  margin-top: auto;
+  padding-top: .8rem;
+  border-top: var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.card .more .arrow { transition: transform .3s var(--ease); }
+.card:hover .more .arrow,
+.card:focus-visible .more .arrow { transform: translateX(5px); }
+
+/* ==========================================================================
+   FOOTER / COLOPHON
+   ========================================================================== */
+.colophon-wrap { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+
+.colophon {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 1.6rem;
+}
+.colophon > div { padding: 0 1.75rem; }
+.colophon > div:first-child { padding-left: 0; }
+.colophon > div:last-child  { padding-right: 0; }
+.colophon > div + div { border-left: var(--hairline); }
+
+.colophon h2 {
+  margin: 0 0 .8rem;
+  padding-bottom: .6rem;
+  border-bottom: var(--hairline);
+}
+.colophon p, .colophon address, .colophon li { font-size: 1rem; line-height: 1.65; }
+.colophon p { margin: 0; }
+.colophon address { font-style: normal; }
+.colophon ul { margin: 0; padding: 0; list-style: none; }
+.colophon li + li { margin-top: .2rem; }
+
+/* ink underline that draws in */
+.ink-link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size .35s var(--ease), color .25s var(--ease), background-color .25s var(--ease);
+}
+.ink-link:hover,
+.ink-link:focus-visible {
+  background-size: 100% 100%;
+  background-image: linear-gradient(var(--ink), var(--ink));
+  color: var(--white);
+}
+
+.finale { text-align: center; margin-top: clamp(2rem, 5vw, 3rem); }
+.finale .orn { display: block; font-size: 2rem; margin-bottom: .8rem; }
+.finale p { margin: 0; }
+
+/* ==========================================================================
+   MOTION — fade & rise, like ink settling
+   ========================================================================== */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(1.5px);
+  transition:
+    opacity 1s var(--ease) var(--d, 0s),
+    transform 1s var(--ease) var(--d, 0s),
+    filter 1s var(--ease) var(--d, 0s);
+}
+.js .reveal.in { opacity: 1; transform: none; filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; filter: none; transition: none; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* ==========================================================================
+   RESPONSIVE — desktop 3 col · tablet 2 col · mobile 1 col
+   ========================================================================== */
+@media (max-width: 960px) {
+  .columns { column-count: 2; column-gap: 2.25rem; }
+
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cards > li:last-child { grid-column: 1 / -1; }
+  .cards > li:last-child .card { flex-direction: row; flex-wrap: wrap; gap: 0 2rem; }
+
+  .colophon { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+  .colophon > div:first-child { grid-column: 1 / -1; padding-right: 0; }
+  .colophon > div:nth-child(2) { padding-left: 0; }
+  .colophon > div:nth-child(2) { border-left: 0; }
+  .colophon > div:nth-child(3) { padding-right: 0; }
+}
+
+@media (max-width: 760px) {
+  .hero { display: block; }
+  .hero-side {
+    margin: 1.75rem 0 0;
+    padding: 1.25rem 0 0;
+    border-left: 0;
+    border-top: var(--hairline);
+  }
+}
+
+@media (max-width: 720px) {
+  .sheet::before { inset: 4px; }
+
+  .masthead-meta { grid-template-columns: 1fr 1fr; }
+  .masthead-meta .center { display: none; }
+
+  .columns { column-count: 1; column-rule: none; }
+  .columns p + p { text-indent: 1.25em; }
+
+  .cards { grid-template-columns: 1fr; gap: 1.1rem; }
+  .cards > li:last-child .card { flex-direction: column; }
+
+  .colophon { grid-template-columns: 1fr; row-gap: 1.75rem; }
+  .colophon > div,
+  .colophon > div:first-child,
+  .colophon > div:nth-child(2),
+  .colophon > div:nth-child(3) { padding: 0; border-left: 0; }
+
+  .site-nav ul { gap: 0 1.1rem; }
+  .site-nav a { padding: .65rem .1rem; }
+  .label { letter-spacing: .12em; }
+}
+
+@media (max-width: 400px) {
+  .site-nav ul { gap: 0 .8rem; }
+  .masthead-meta { font-size: .9em; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="sheet">
+
+  <!-- ===================== MASTHEAD ===================== -->
+  <header class="masthead" id="top">
+    <div class="masthead-meta label">
+      <span class="left"><time datetime="2026-12-10">Thursday, 10 December 2026</time></span>
+      <span class="center">Est. MMXXII</span>
+      <span class="right">Issue No. 48 · Winter</span>
+    </div>
+
+    <h1 class="site-title">The Lantern Quarterly</h1>
+
+    <p class="tagline">
+      <span class="orn" aria-hidden="true">✦</span>
+      <span>Long-form essays, set slowly &amp; printed in ink</span>
+      <span class="orn" aria-hidden="true">✦</span>
+    </p>
+
+    <div class="rule-double" role="presentation"></div>
+  </header>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav class="site-nav label" id="site-nav" aria-label="Primary">
+    <ul>
+      <li><a href="#front">Front Page</a></li>
+      <li><a href="#essay">The Essay</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#colophon">Colophon</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section class="section" id="front" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="hero-main reveal">
+          <span class="kicker label">Lead Essay · Winter Issue</span>
+          <h2 id="hero-title">The Light We Keep Burning: <em>why slow reading still matters</em></h2>
+        </div>
+
+        <aside class="hero-side reveal" style="--d:.15s" aria-label="Introduction">
+          <div>
+            <p class="lede">Four essays, one long conversation and a field guide to reading without hurry.</p>
+            <p>In an age of endless scroll, we asked a simple question: what happens when a magazine refuses to hurry? This issue is our answer — set in black ink, on a quiet page, for readers who still have the patience to stay.</p>
+            <span class="byline label">By Marian Ellery · 14 min read</span>
+          </div>
+          <div>
+            <a class="btn label" href="#essay">Read more <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="ornament reveal" aria-hidden="true"><span class="orn">§</span></div>
+      <div class="folio" aria-hidden="true">— 1 —</div>
+    </section>
+
+    <!-- ===================== ESSAY / CONTENT BODY ===================== -->
+    <section class="section" id="essay" aria-labelledby="essay-title">
+      <header class="sec-head reveal">
+        <span class="label">§ The Feature Essay</span>
+        <h2 id="essay-title">Keeping the Lamp Lit</h2>
+        <p class="deck">On watchfulness, wide margins, and the radical act of finishing a sentence.</p>
+        <span class="byline label">Words by Marian Ellery</span>
+      </header>
+
+      <div class="columns reveal">
+        <p class="dropcap">Every lighthouse keeper learns the same lesson in the first week: the lamp is not the work. The work is the watching — the long, unremarkable hours in which nothing happens, until the one hour in which something does. We have built an age that rewards the opposite temperament, and it shows in how we read.</p>
+        <p>Consider the page in front of you. It does not blink, buzz, or offer to remember your preferences. It sits still, and in sitting still it asks something of you that few other objects now dare to ask: that you stay. For three centuries, that quiet bargain between a reader and a sheet of paper shaped the way we argued, mourned, and fell in love.</p>
+
+        <h3>The Economy of Attention</h3>
+        <p>The bargain has not been repealed; it has merely been outbid. A modern reader meets, by one careful estimate, some six thousand words before breakfast, nearly all of them designed to be abandoned. We skim because skimming is rational. We scroll because scrolling is cheap. What we lose is not information but depth — the slow accretion of sense that comes only when a sentence is allowed to finish what it began.</p>
+        <p>At <em>The Lantern Quarterly</em> we set out, four years ago, to test whether that depth could still find an audience. We commissioned essays of four thousand words and refused to cut them. We printed on uncoated stock, in a single colour, with margins wide enough to argue in. Our accountants advised against every one of these decisions.</p>
+        <p>They were right to worry, and wrong to doubt. The first issue sold out in eleven days, largely to people who had not bought a magazine in a decade. Several of them wrote to say they had read it twice.</p>
+      </div>
+
+      <blockquote class="pullquote reveal">
+        <p>“A sentence allowed to finish what it began is the smallest act of resistance we have left.”</p>
+        <footer class="label">— Marian Ellery, <cite>Keeping the Lamp Lit</cite></footer>
+      </blockquote>
+
+      <div class="columns reveal">
+        <figure class="plate">
+          <img id="halftone" width="1200" height="960"
+               src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 480'%3E%3Cdefs%3E%3Cpattern id='p' width='8' height='8' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Ccircle cx='4' cy='4' r='2.2' fill='%23111111'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='600' height='480' fill='url(%23p)'/%3E%3C/svg%3E"
+               alt="Black-and-white halftone print of a lighthouse on a rocky headland beneath a full moon, its beam sweeping across a dark sea.">
+          <figcaption>
+            <span class="label">Plate I</span>
+            The lamp at Skerry Point, rendered in halftone. Its keepers logged each night’s weather by hand until the light was automated in 1974.
+          </figcaption>
+        </figure>
+
+        <p>The response surprised us. Subscriptions did not leap, but they did not leave. Readers wrote — real letters, on real paper — describing the odd sensation of reaching the end of an article and finding themselves unhurried. One called it “the feeling of putting down a heavy bag.”</p>
+
+        <h3>Rules of the Watch</h3>
+        <p>We have since distilled our practice into a few modest rules. Publish less, and mean it. Edit until the prose can bear a second reading. Leave white space, because silence is also a kind of punctuation. And never, under any circumstances, apologise for length.</p>
+        <p>None of this is nostalgia. The printed page is simply a very good machine for a very specific purpose: carrying one mind’s patient reasoning into another mind, intact. Like a lamp on a headland, it works best when it is left alone to do its one thing, steadily, through the night.</p>
+        <p>Turn the page, then. The light is on, and there is no hurry.</p>
+      </div>
+
+      <div class="ornament reveal" aria-hidden="true"><span class="orn">✦</span></div>
+      <div class="folio" aria-hidden="true">— 2 —</div>
+    </section>
+
+    <!-- ===================== FEATURES ===================== -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <header class="sec-head reveal">
+        <span class="label">Also in this Issue</span>
+        <h2 id="features-title">Three More Stories Worth Your Evening</h2>
+      </header>
+
+      <ul class="cards">
+        <li class="reveal">
+          <a class="card" href="#features">
+            <span class="num" aria-hidden="true">01</span>
+            <h3>Notes from the Lampworks</h3>
+            <p>A visit to the last glassblowers still casting Fresnel lenses by hand, and the stubborn arithmetic of making things slowly.</p>
+            <span class="more label"><span>Reportage · 12 min</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="reveal" style="--d:.12s">
+          <a class="card" href="#features">
+            <span class="num" aria-hidden="true">02</span>
+            <h3>A Short History of the Margin</h3>
+            <p>How the blank edge of the page became the most contested territory in reading, from monks’ glosses to the marginalia of the modern mind.</p>
+            <span class="more label"><span>Essay · 9 min</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+        <li class="reveal" style="--d:.24s">
+          <a class="card" href="#features">
+            <span class="num" aria-hidden="true">03</span>
+            <h3>The Last Compositor on Brick Lane</h3>
+            <p>Eighty-one years old, with ink in his knuckles, Arthur Pell sets one more broadsheet before the foundry closes its doors for good.</p>
+            <span class="more label"><span>Profile · 16 min</span><span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="ornament reveal" aria-hidden="true"><span class="orn">§</span></div>
+      <div class="folio" aria-hidden="true">— 3 —</div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER / COLOPHON ===================== -->
+  <footer class="colophon-wrap" id="colophon" aria-labelledby="colophon-title">
+    <div class="rule-double reveal" role="presentation"></div>
+    <h2 id="colophon-title" class="label" style="margin:1.1rem 0 0;text-align:center;">Colophon</h2>
+
+    <div class="colophon reveal">
+      <div>
+        <h3 class="label" style="margin:0 0 .8rem;padding-bottom:.6rem;border-bottom:var(--hairline);">About</h3>
+        <p><em>The Lantern Quarterly</em> is an independent journal of long-form essays, founded in 2022 and printed four times a year. We believe in slow reading, wide margins and the dignity of the full stop. Set in Playfair Display, Lora and IBM Plex Mono.</p>
+      </div>
+
+      <div>
+        <h3 class="label" style="margin:0 0 .8rem;padding-bottom:.6rem;border-bottom:var(--hairline);">Links</h3>
+        <nav aria-label="Footer">
+          <ul>
+            <li><a class="ink-link" href="#front">Subscribe</a></li>
+            <li><a class="ink-link" href="#front">Back Issues</a></li>
+            <li><a class="ink-link" href="mailto:submissions@lanternquarterly.example">Submissions</a></li>
+            <li><a class="ink-link" href="#front">Advertise</a></li>
+            <li><a class="ink-link" href="#top">Return to top</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div id="contact">
+        <h3 class="label" style="margin:0 0 .8rem;padding-bottom:.6rem;border-bottom:var(--hairline);">Contact</h3>
+        <address>
+          14 Chandlers Row<br>
+          Harbour Quarter<br>
+          Falmouth, TR11 3AB<br>
+          <a class="ink-link" href="mailto:hello@lanternquarterly.example">hello@lanternquarterly.example</a><br>
+          <a class="ink-link" href="tel:+442079460123">+44 (0)20 7946 0123</a>
+        </address>
+      </div>
+    </div>
+
+    <div class="finale reveal">
+      <span class="orn" aria-hidden="true">❦</span>
+      <p class="label">© 2026 The Lantern Quarterly. All rights reserved.</p>
+    </div>
+
+    <div class="folio" aria-hidden="true">— 4 —</div>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+  root.classList.add("js");
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasIO = "IntersectionObserver" in window;
+
+  /* ---- 1. Fade-and-rise on scroll ---- */
+  var revealEls = document.querySelectorAll(".reveal");
+  if (!hasIO || reduceMotion) {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var revealIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          revealIO.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(function (el) { revealIO.observe(el); });
+  }
+
+  /* ---- 2. Sticky nav gains a bottom rule once it sticks ---- */
+  var nav = document.getElementById("site-nav");
+  var ticking = false;
+  function checkStuck() {
+    nav.classList.toggle("is-stuck", nav.getBoundingClientRect().top <= 0.5 && window.scrollY > 0);
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(checkStuck); }
+  }, { passive: true });
+  window.addEventListener("resize", checkStuck);
+  checkStuck();
+
+  /* ---- 3. Mark the current section in the nav ---- */
+  if (hasIO) {
+    var links = {};
+    nav.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      links[a.getAttribute("href").slice(1)] = a;
+    });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        Object.keys(links).forEach(function (id) { links[id].removeAttribute("aria-current"); });
+        var link = links[entry.target.id];
+        if (link) link.setAttribute("aria-current", "location");
+      });
+    }, { rootMargin: "-35% 0px -60% 0px" });
+    ["front", "essay", "features", "colophon"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) spy.observe(el);
+    });
+  }
+
+  /* ---- 4. Black-and-white halftone plate (drawn once, on a canvas) ---- */
+  function buildHalftone(img) {
+    var W = 600, H = 480, SCALE = 2, PITCH = 7;
+    var scene = document.createElement("canvas");
+    scene.width = W; scene.height = H;
+    var g = scene.getContext("2d", { willReadFrequently: true });
+    if (!g) return;
+
+    function lin(x0, y0, x1, y1, stops) {
+      var gr = g.createLinearGradient(x0, y0, x1, y1);
+      stops.forEach(function (s) { gr.addColorStop(s[0], s[1]); });
+      return gr;
+    }
+    function glow(x, y, r, a) {
+      var gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, "rgba(255,255,255," + a + ")");
+      gr.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = gr;
+      g.fillRect(x - r, y - r, r * 2, r * 2);
+    }
+
+    var horizon = 318, moonX = 470, moonY = 96, lampX = 238, lampY = 158;
+
+    /* sky */
+    g.fillStyle = lin(0, 0, 0, horizon, [[0, "#2a2a2a"], [.55, "#7c7c7c"], [1, "#dedede"]]);
+    g.fillRect(0, 0, W, horizon);
+
+    /* soft clouds */
+    if ("filter" in g) g.filter = "blur(9px)";
+    g.fillStyle = "rgba(220,220,220,.55)";
+    [[120, 70, 90, 12], [330, 150, 120, 14], [520, 210, 90, 10], [60, 200, 100, 11]].forEach(function (c) {
+      g.beginPath(); g.ellipse(c[0], c[1], c[2], c[3], 0, 0, Math.PI * 2); g.fill();
+    });
+    if ("filter" in g) g.filter = "none";
+
+    /* moon */
+    glow(moonX, moonY, 170, .55);
+    g.fillStyle = "#fff";
+    g.beginPath(); g.arc(moonX, moonY, 36, 0, Math.PI * 2); g.fill();
+
+    /* beam of light from the lantern */
+    var beam = g.createLinearGradient(lampX, lampY, W, lampY);
+    beam.addColorStop(0, "rgba(255,255,255,.85)");
+    beam.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = beam;
+    g.beginPath();
+    g.moveTo(lampX, lampY - 3);
+    g.lineTo(W, 60);
+    g.lineTo(W, 225);
+    g.lineTo(lampX, lampY + 3);
+    g.closePath(); g.fill();
+
+    /* sea */
+    g.fillStyle = lin(0, horizon, 0, H, [[0, "#c4c4c4"], [.25, "#6a6a6a"], [1, "#151515"]]);
+    g.fillRect(0, horizon, W, H - horizon);
+
+    /* moon reflection: broken bars of light */
+    g.fillStyle = "rgba(255,255,255,.9)";
+    for (var i = 0; i < 16; i++) {
+      var y = horizon + 6 + i * 9.5;
+      var w = 8 + i * 4.2 + (i % 3) * 6;
+      g.fillRect(moonX - w / 2 + ((i * 17) % 11) - 5, y, w, 2.4 + i * .12);
+    }
+    /* wave streaks */
+    g.fillStyle = "rgba(255,255,255,.22)";
+    for (var j = 0; j < 40; j++) {
+      var wx = (j * 97) % W, wy = horizon + 12 + ((j * 53) % (H - horizon - 20));
+      g.fillRect(wx, wy, 24 + (j % 5) * 12, 1.6);
+    }
+
+    /* rock */
+    g.fillStyle = lin(0, 320, 0, H, [[0, "#2c2c2c"], [1, "#050505"]]);
+    g.beginPath();
+    g.moveTo(70, H); g.lineTo(115, 410); g.lineTo(168, 372); g.lineTo(205, 338);
+    g.lineTo(262, 326); g.lineTo(318, 352); g.lineTo(372, 398); g.lineTo(430, H);
+    g.closePath(); g.fill();
+    g.fillStyle = "rgba(255,255,255,.18)";                 /* moonlit edge */
+    g.beginPath();
+    g.moveTo(262, 326); g.lineTo(318, 352); g.lineTo(300, 354); g.lineTo(255, 334);
+    g.closePath(); g.fill();
+
+    /* lighthouse tower: tapered, striped */
+    var topY = lampY + 24, baseY = 332, topW = 17, baseW = 34;
+    function xAt(y, side) {
+      var t = (y - topY) / (baseY - topY);
+      return lampX + side * (topW + (baseW - topW) * t) / 2;
+    }
+    var bands = 6;
+    for (var b = 0; b < bands; b++) {
+      var y0 = topY + (baseY - topY) * b / bands;
+      var y1 = topY + (baseY - topY) * (b + 1) / bands;
+      g.fillStyle = (b % 2 === 0) ? "#f2f2f2" : "#1a1a1a";
+      g.beginPath();
+      g.moveTo(xAt(y0, -1), y0); g.lineTo(xAt(y0, 1), y0);
+      g.lineTo(xAt(y1, 1), y1); g.lineTo(xAt(y1, -1), y1);
+      g.closePath(); g.fill();
+    }
+    /* shading on the shadow side of the tower */
+    g.fillStyle = "rgba(0,0,0,.38)";
+    g.beginPath();
+    g.moveTo(lampX + 1, topY); g.lineTo(xAt(topY, 1), topY);
+    g.lineTo(xAt(baseY, 1), baseY); g.lineTo(lampX + 3, baseY);
+    g.closePath(); g.fill();
+    /* gallery, lantern room, roof */
+    g.fillStyle = "#111";
+    g.fillRect(lampX - 17, topY - 4, 34, 5);
+    g.fillRect(lampX - 12, lampY - 14, 24, 2);
+    g.fillRect(lampX - 12, lampY - 14, 2, 26);
+    g.fillRect(lampX + 10, lampY - 14, 2, 26);
+    g.beginPath(); g.moveTo(lampX - 15, lampY - 14); g.lineTo(lampX, lampY - 34); g.lineTo(lampX + 15, lampY - 14); g.closePath(); g.fill();
+    g.fillStyle = "#fff";
+    g.fillRect(lampX - 10, lampY - 12, 20, 24);
+    glow(lampX, lampY, 54, .9);
+    /* door */
+    g.fillStyle = "#050505";
+    g.fillRect(lampX - 3, baseY - 14, 6, 14);
+
+    /* foreground vignette */
+    var vg = g.createRadialGradient(W / 2, H / 2, H * .35, W / 2, H / 2, H * .85);
+    vg.addColorStop(0, "rgba(0,0,0,0)");
+    vg.addColorStop(1, "rgba(0,0,0,.45)");
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
+
+    /* sample the tonal scene on a 45° lattice and print dots */
+    var data = g.getImageData(0, 0, W, H).data;
+    var out = document.createElement("canvas");
+    out.width = W * SCALE; out.height = H * SCALE;
+    var o = out.getContext("2d");
+    o.scale(SCALE, SCALE);
+    o.fillStyle = "#111111";
+
+    var a = Math.PI / 4, cos = Math.cos(a), sin = Math.sin(a);
+    var span = Math.ceil((W + H) / PITCH);
+    var maxR = PITCH * 0.74;
+    o.beginPath();
+    for (var u = -span; u <= span; u++) {
+      for (var v = -span; v <= span; v++) {
+        var x = (u * cos - v * sin) * PITCH + W / 2;
+        var y = (u * sin + v * cos) * PITCH + H / 2;
+        if (x < 0 || y < 0 || x >= W || y >= H) continue;
+        var idx = ((y | 0) * W + (x | 0)) * 4;
+        var lum = (0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2]) / 255;
+        var dark = 1 - lum;
+        var r = maxR * Math.sqrt(dark);
+        if (r < 0.4) continue;
+        o.moveTo(x + r, y);
+        o.arc(x, y, r, 0, Math.PI * 2);
+      }
+    }
+    o.fill();
+
+    try { img.src = out.toDataURL("image/png"); } catch (e) { /* keep fallback */ }
+  }
+
+  var plate = document.getElementById("halftone");
+  if (plate) buildHalftone(plate);
+})();
+</script>
+</body>
+</html>

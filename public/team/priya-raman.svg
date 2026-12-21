@@ -1,0 +1,12 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Photo placeholder, PR">
+<rect width="400" height="400" fill="#f5f4ee"/>
+<path d="M0 0v12M8 0v6M16 0v6M24 0v6M32 0v6M40 0v6M48 0v6M56 0v6M64 0v6M72 0v6M80 0v12M88 0v6M96 0v6M104 0v6M112 0v6M120 0v6M128 0v6M136 0v6M144 0v6M152 0v6M160 0v12M168 0v6M176 0v6M184 0v6M192 0v6M200 0v6M208 0v6M216 0v6M224 0v6M232 0v6M240 0v12M248 0v6M256 0v6M264 0v6M272 0v6M280 0v6M288 0v6M296 0v6M304 0v6M312 0v6M320 0v12M328 0v6M336 0v6M344 0v6M352 0v6M360 0v6M368 0v6M376 0v6M384 0v6M392 0v6M400 0v12M0 0h12M0 8h6M0 16h6M0 24h6M0 32h6M0 40h6M0 48h6M0 56h6M0 64h6M0 72h6M0 80h12M0 88h6M0 96h6M0 104h6M0 112h6M0 120h6M0 128h6M0 136h6M0 144h6M0 152h6M0 160h12M0 168h6M0 176h6M0 184h6M0 192h6M0 200h6M0 208h6M0 216h6M0 224h6M0 232h6M0 240h12M0 248h6M0 256h6M0 264h6M0 272h6M0 280h6M0 288h6M0 296h6M0 304h6M0 312h6M0 320h12M0 328h6M0 336h6M0 344h6M0 352h6M0 360h6M0 368h6M0 376h6M0 384h6M0 392h6M0 400h12" stroke="#1a1a1a" stroke-opacity=".3" stroke-width="1" fill="none"/>
+<path d="M200 40V360M40 200H360" stroke="#1a1a1a" stroke-opacity=".25" stroke-width="1" stroke-dasharray="4 4" fill="none"/>
+<circle cx="200" cy="160" r="62" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+<circle cx="200" cy="160" r="3" fill="#1a1a1a"/>
+<path d="M104 400C104 318 144 276 200 276S296 318 296 400" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+<path d="M370 20h14M377 13v14M16 380h14M23 373v14M370 380h14M377 373v14" stroke="#1a1a1a" stroke-width="1" fill="none"/>
+<text x="28" y="44" font-family="Menlo,Consolas,'Courier New',monospace" font-size="14" letter-spacing="1.1" fill="#4f4e4d">PHOTO PLACEHOLDER</text>
+<text x="28" y="372" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="700" letter-spacing="-2" fill="#1a1a1a">PR</text>
+<text x="372" y="372" text-anchor="end" font-family="Menlo,Consolas,'Courier New',monospace" font-size="14" letter-spacing="1.1" fill="#4f4e4d">FIG. 03</text>
+</svg>

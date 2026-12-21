@@ -1,0 +1,411 @@
+/* Server setup — black & white, master 10s clock */
+.scale-field {
+  --sf-beat: 10s;
+  --sf-half: 5s;
+  --sf-quarter: 2.5s;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.scale-field__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sf-label {
+  fill: rgba(255, 255, 255, 0.4);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.sf-counter {
+  fill: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  animation: sf-counter-pulse var(--sf-half) ease-in-out infinite;
+}
+
+/* Boot */
+.sf-unit {
+  animation: sf-boot-in calc(var(--sf-beat) * 0.35) ease-out both;
+  animation-delay: calc(var(--sf-boot, 0) * 1s);
+}
+
+.sf-unit__chassis {
+  animation: sf-chassis-glow var(--sf-beat) ease-in-out infinite;
+  animation-delay: calc(var(--sf-boot, 0) * 1s);
+}
+
+.sf-power {
+  fill: transparent;
+  animation: sf-power-on 0.6s ease-out forwards;
+  animation-delay: calc(var(--sf-boot, 0) * 1s + 0.2s);
+}
+
+.sf-power--always {
+  fill: rgba(255, 255, 255, 0.9);
+  animation: sf-power-steady 2s ease-in-out infinite;
+}
+
+/* LEDs — white only */
+.sf-led {
+  fill: transparent;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1;
+  animation: sf-led-blink var(--sf-half) ease-in-out infinite;
+}
+
+.sf-led--0 {
+  animation-delay: 0s;
+}
+.sf-led--1 {
+  animation-delay: 0.2s;
+}
+.sf-led--2 {
+  animation-delay: 0.4s;
+}
+.sf-led--3 {
+  animation-delay: 0.6s;
+}
+.sf-led--4 {
+  animation-delay: 0.8s;
+}
+.sf-led--5 {
+  animation-delay: 1s;
+}
+
+/* Drives */
+.sf-drive {
+  animation: sf-drive-io var(--sf-quarter) steps(2, end) infinite;
+}
+.sf-drive--0 {
+  animation-delay: 0s;
+}
+.sf-drive--1 {
+  animation-delay: 0.15s;
+}
+.sf-drive--2 {
+  animation-delay: 0.3s;
+}
+.sf-drive--3 {
+  animation-delay: 0.45s;
+}
+.sf-drive--4 {
+  animation-delay: 0.6s;
+}
+.sf-drive--5 {
+  animation-delay: 0.75s;
+}
+.sf-drive--6 {
+  animation-delay: 0.9s;
+}
+.sf-drive--7 {
+  animation-delay: 1.05s;
+}
+
+/* Ports */
+.sf-port {
+  animation: sf-port-link var(--sf-half) ease-in-out infinite;
+}
+.sf-port--0 {
+  animation-delay: 0s;
+}
+.sf-port--1 {
+  animation-delay: 0.12s;
+}
+.sf-port--2 {
+  animation-delay: 0.24s;
+}
+.sf-port--3 {
+  animation-delay: 0.36s;
+}
+.sf-port--4 {
+  animation-delay: 0.48s;
+}
+.sf-port--5 {
+  animation-delay: 0.6s;
+}
+.sf-port--6 {
+  animation-delay: 0.72s;
+}
+.sf-port--7 {
+  animation-delay: 0.84s;
+}
+
+/* Packets */
+.sf-packet--1 {
+  animation: sf-packet-down var(--sf-quarter) linear infinite;
+}
+.sf-packet--2 {
+  animation: sf-packet-down var(--sf-quarter) linear infinite;
+  animation-delay: 0.4s;
+}
+.sf-packet--3 {
+  animation: sf-packet-down var(--sf-quarter) linear infinite;
+  animation-delay: 0.8s;
+}
+.sf-packet--ew1 {
+  animation: sf-packet-ew var(--sf-quarter) linear infinite;
+}
+.sf-packet--ew2 {
+  animation: sf-packet-ew var(--sf-quarter) linear infinite;
+  animation-delay: 0.35s;
+}
+.sf-packet--ew3 {
+  animation: sf-packet-ew var(--sf-quarter) linear infinite;
+  animation-delay: 0.7s;
+}
+.sf-packet--ew4 {
+  animation: sf-packet-ew var(--sf-quarter) linear infinite;
+  animation-delay: 1.05s;
+}
+
+/* PDU / meters / sparks */
+.sf-pdu {
+  animation: sf-pdu-draw var(--sf-beat) ease-in-out infinite;
+}
+.sf-pdu--0 {
+  animation-delay: 0s;
+}
+.sf-pdu--1 {
+  animation-delay: 0.3s;
+}
+.sf-pdu--2 {
+  animation-delay: 0.6s;
+}
+.sf-pdu--3 {
+  animation-delay: 0.9s;
+}
+
+.sf-meter {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: sf-meter-load var(--sf-beat) ease-in-out infinite;
+}
+.sf-meter--1 {
+  animation-delay: 0s;
+}
+.sf-meter--2 {
+  animation-delay: 0.25s;
+}
+.sf-meter--3 {
+  animation-delay: 0.5s;
+}
+.sf-meter--4 {
+  animation-delay: 0.75s;
+}
+.sf-meter--5 {
+  animation-delay: 1s;
+}
+
+.sf-spark {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: sf-spark-bar var(--sf-half) ease-in-out infinite;
+}
+.sf-spark--0 {
+  animation-delay: 0s;
+}
+.sf-spark--1 {
+  animation-delay: 0.1s;
+}
+.sf-spark--2 {
+  animation-delay: 0.2s;
+}
+.sf-spark--3 {
+  animation-delay: 0.3s;
+}
+.sf-spark--4 {
+  animation-delay: 0.4s;
+}
+.sf-spark--5 {
+  animation-delay: 0.5s;
+}
+.sf-spark--6 {
+  animation-delay: 0.6s;
+}
+.sf-spark--7 {
+  animation-delay: 0.7s;
+}
+
+@keyframes sf-boot-in {
+  0% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes sf-chassis-glow {
+  0%,
+  100% {
+    stroke: rgba(255, 255, 255, 0.22);
+  }
+  40%,
+  60% {
+    stroke: rgba(255, 255, 255, 0.45);
+  }
+}
+
+@keyframes sf-power-on {
+  0% {
+    fill: transparent;
+  }
+  100% {
+    fill: rgba(255, 255, 255, 0.95);
+  }
+}
+
+@keyframes sf-power-steady {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes sf-led-blink {
+  0%,
+  100% {
+    fill: transparent;
+  }
+  30%,
+  50% {
+    fill: rgba(255, 255, 255, 0.85);
+  }
+}
+
+@keyframes sf-drive-io {
+  0% {
+    fill: transparent;
+  }
+  50% {
+    fill: rgba(255, 255, 255, 0.55);
+  }
+  100% {
+    fill: transparent;
+  }
+}
+
+@keyframes sf-port-link {
+  0%,
+  100% {
+    fill: transparent;
+    stroke: rgba(255, 255, 255, 0.18);
+  }
+  40%,
+  55% {
+    fill: rgba(255, 255, 255, 0.35);
+    stroke: rgba(255, 255, 255, 0.7);
+  }
+}
+
+@keyframes sf-packet-down {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes sf-packet-ew {
+  to {
+    stroke-dashoffset: -46;
+  }
+}
+
+@keyframes sf-pdu-draw {
+  0%,
+  100% {
+    fill: rgba(255, 255, 255, 0.12);
+  }
+  50% {
+    fill: rgba(255, 255, 255, 0.55);
+  }
+}
+
+@keyframes sf-meter-load {
+  0%,
+  100% {
+    transform: scaleX(0.55);
+    opacity: 0.45;
+  }
+  35%,
+  55% {
+    transform: scaleX(1);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scaleX(0.78);
+    opacity: 0.65;
+  }
+}
+
+@keyframes sf-spark-bar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.3;
+  }
+  40% {
+    transform: scaleY(1);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scaleY(0.6);
+    opacity: 0.5;
+  }
+}
+
+@keyframes sf-counter-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-unit,
+  .sf-unit__chassis,
+  .sf-power,
+  .sf-led,
+  .sf-drive,
+  .sf-port,
+  .sf-packet--1,
+  .sf-packet--2,
+  .sf-packet--3,
+  .sf-packet--ew1,
+  .sf-packet--ew2,
+  .sf-packet--ew3,
+  .sf-packet--ew4,
+  .sf-pdu,
+  .sf-meter,
+  .sf-spark,
+  .sf-counter {
+    animation: none !important;
+  }
+
+  .sf-unit {
+    opacity: 1;
+  }
+
+  .sf-power,
+  .sf-power--always {
+    fill: rgba(255, 255, 255, 0.9);
+  }
+
+  .sf-meter {
+    transform: scaleX(0.8);
+    opacity: 0.75;
+  }
+}

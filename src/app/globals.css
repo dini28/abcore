@@ -1,26 +1,494 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Technical spec-sheet theme
+ * - warm paper background, charcoal ink, hairline borders everywhere
+ * - one accent (#F04E23), used ONLY for the active / hovered link
+ * - no shadows, no rounded corners, no gradients
+ */
+@theme {
+  /* Logo · Primary · Body (+ mono for spec labels) */
+  --font-logo: var(--font-space-grotesk), "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-plex-sans), "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-source-sans), "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-paper: #f5f4ee;
+  --color-ink: #1a1a1a;
+  /* Secondary text / labels: 76% ink on paper, about 7.3:1 */
+  --color-muted: #4f4e4d;
+  --color-body: #1a1a1a;
+  --color-accent: #f04e23;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-canvas: var(--color-paper);
+  --color-surface: var(--color-paper);
+  --color-cream: var(--color-paper);
+  --color-peach: var(--color-paper);
+
+  /* 1px hairline. `line-solid` is the same colour pre-blended on paper, used for
+     1px grid gaps so shared edges never double up. */
+  --color-line: rgb(26 26 26 / 0.25);
+  --color-line-solid: color-mix(in srgb, #1a1a1a 25%, #f5f4ee);
+
+  /* Legacy token names collapse to ink so older class names keep working */
+  --color-lime: #1a1a1a;
+  /* Square corners and flat surfaces, everywhere */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --shadow-xl: none;
+  --shadow-2xl: none;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-constellation-a: constellation-drift-a 26s ease-in-out infinite alternate;
+  --animate-constellation-b: constellation-drift-b 32s ease-in-out infinite alternate;
+  --animate-constellation-c: constellation-drift-c 22s ease-in-out infinite alternate;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes constellation-drift-a {
+    from {
+      transform: translate3d(0, 0, 0);
+      opacity: 0.85;
+    }
+    to {
+      transform: translate3d(6px, -8px, 0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes constellation-drift-b {
+    from {
+      transform: translate3d(0, 0, 0);
+      opacity: 0.75;
+    }
+    to {
+      transform: translate3d(-8px, 5px, 0);
+      opacity: 0.95;
+    }
+  }
+
+  @keyframes constellation-drift-c {
+    from {
+      transform: translate3d(0, 0, 0);
+      opacity: 0.8;
+    }
+    to {
+      transform: translate3d(4px, 7px, 0);
+      opacity: 0.95;
+    }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 18px;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper grain: SVG fractal noise at ~3.5% opacity over the whole page. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 2.2 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+}
+
+/* In @layer base so utilities (label-mono, display-title, ...) can override it */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Focus ring on inverted (ink) surfaces */
+.on-ink :focus-visible {
+  outline-color: var(--color-paper);
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.font-logo {
+  font-family: var(--font-logo);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* ------------------------------------------------------------------
+   Spec-sheet utilities
+   ------------------------------------------------------------------ */
+
+/* Mono label: COMPANY, PRODUCT, ... */
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Section / tagline display type: bold, uppercase, tight (primary) */
+@utility display-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, 3vw, 44px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+@utility display-xl {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(40px, 7.5vw, 112px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+/* Blueprint outline text: no fill, 1px stroke */
+@utility text-outline {
+  /* Paper fill painted over the stroke hides the overlapping inner contours of
+     variable fonts; the visible outer half of the 2px stroke reads as 1px. */
+  color: var(--color-paper);
+  -webkit-text-stroke: 2px var(--color-ink);
+  paint-order: stroke fill;
+}
+
+/* Link: accent colour + 1px underline drawn left to right (200ms) */
+@utility link-draw {
+  display: inline-block;
+  padding-bottom: 2px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition:
+    color 200ms ease,
+    background-size 200ms ease;
+
+  &:hover,
+  &:focus-visible,
+  &[aria-current="page"] {
+    color: var(--color-accent);
+    background-size: 100% 1px;
+  }
+}
+
+/* Technical-drawing rulers: 1px ticks every 8px at 30%, majors every 80px */
+@utility ruler-x {
+  position: relative;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 12px;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: 0;
+    background:
+      repeating-linear-gradient(90deg, rgb(26 26 26 / 0.3) 0 1px, transparent 1px 8px) left top / 100% 6px no-repeat,
+      repeating-linear-gradient(90deg, rgb(26 26 26 / 0.3) 0 1px, transparent 1px 80px) left top / 100% 12px no-repeat;
+  }
+
+  &::after {
+    bottom: 0;
+    background:
+      repeating-linear-gradient(90deg, rgb(26 26 26 / 0.3) 0 1px, transparent 1px 8px) left bottom / 100% 6px no-repeat,
+      repeating-linear-gradient(90deg, rgb(26 26 26 / 0.3) 0 1px, transparent 1px 80px) left bottom / 100% 12px no-repeat;
+  }
+}
+
+/* Crosshair "+" markers: place four <Crosshairs /> spans inside a relative parent */
+
+.cross {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.cross::before,
+.cross::after {
+  content: "";
+  position: absolute;
+  background: var(--color-ink);
+}
+.cross::before {
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+}
+.cross::after {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+.cross-tl {
+  top: 18px;
+  left: 18px;
+}
+.cross-tr {
+  top: 18px;
+  right: 18px;
+}
+.cross-bl {
+  bottom: 18px;
+  left: 18px;
+}
+.cross-br {
+  bottom: 18px;
+  right: 18px;
+}
+
+/* Constellation drift (hero) */
+.constellation-layer-a {
+  animation: constellation-drift-a 26s ease-in-out infinite alternate;
+  transform-origin: 70% 45%;
+  will-change: transform, opacity;
+}
+
+.constellation-layer-b {
+  animation: constellation-drift-b 32s ease-in-out infinite alternate;
+  transform-origin: 80% 60%;
+  will-change: transform, opacity;
+}
+
+.constellation-layer-c {
+  animation: constellation-drift-c 22s ease-in-out infinite alternate;
+  transform-origin: 55% 40%;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  /* Hover/underline/colour transitions and skeleton pulses become instant */
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-pulse {
+    animation: none !important;
+  }
+
+  .constellation-layer-a,
+  .constellation-layer-b,
+  .constellation-layer-c {
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   HeroMeridian (hm-): idle loops. Paused unless the svg has .hm-run
+   (drawn on, on screen, tab visible, motion allowed).
+   ------------------------------------------------------------------ */
+@keyframes hm-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes hm-orbit {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.hm-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hm-ping 2.4s ease-out infinite paused;
+  will-change: transform, opacity;
+}
+
+.hm-dot {
+  animation: hm-orbit 14s linear infinite paused;
+  will-change: stroke-dashoffset;
+}
+
+.hm-run .hm-ping,
+.hm-run .hm-dot {
+  animation-play-state: running;
+}
+
+.hm-still .hm-ping {
+  animation: none;
+  will-change: auto;
+}
+
+/* Keyboard focus mirrors hover: 2px ink box around the label */
+.hm-node:focus-visible .hm-focus {
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-ping,
+  .hm-dot {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   HeroStack (hs-): idle loops. Paused unless the svg has .hs-run
+   (intro finished, on screen, tab visible, motion allowed).
+   ------------------------------------------------------------------ */
+@keyframes hs-breathe {
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes hs-scan {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.6;
+  }
+  47% {
+    opacity: 0.6;
+  }
+  50%,
+  100% {
+    transform: translateY(-331px);
+    opacity: 0;
+  }
+}
+
+@keyframes hs-flick {
+  0%,
+  8%,
+  100% {
+    opacity: 0.7;
+  }
+  3% {
+    opacity: 1;
+  }
+}
+
+@keyframes hs-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.hs-breathe {
+  animation: hs-breathe 6s ease-in-out infinite alternate paused;
+  will-change: transform;
+}
+
+.hs-scan {
+  opacity: 0;
+  pointer-events: none;
+  animation: hs-scan 8s linear infinite paused;
+  will-change: transform, opacity;
+}
+
+/* The scan crosses plate i about 1.27s + 0.58s * i into each 8s cycle. */
+.hs-pat {
+  opacity: 0.7;
+  animation: hs-flick 8s linear infinite paused;
+  animation-delay: calc(1.27s + var(--i, 0) * 0.58s);
+  will-change: opacity;
+}
+
+.hs-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hs-ping 2.4s ease-out infinite paused;
+  will-change: transform, opacity;
+}
+
+.hs-run .hs-breathe,
+.hs-run .hs-scan,
+.hs-run .hs-pat,
+.hs-run .hs-ping {
+  animation-play-state: running;
+}
+
+.hs-still .hs-pat {
+  opacity: 0.85;
+}
+
+.hs-still .hs-breathe,
+.hs-still .hs-pat,
+.hs-still .hs-ping {
+  animation: none;
+  will-change: auto;
+}
+
+.hs-plate:focus-visible .hs-focus {
+  stroke: var(--color-ink);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-breathe,
+  .hs-scan,
+  .hs-pat,
+  .hs-ping {
+    animation: none;
+  }
 }
