@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { CaseImagePlaceholder } from "@/components/sections/CaseImagePlaceholder";
 import { Cell, Label, SpecGrid } from "@/components/ui/Sheet";
@@ -79,9 +80,10 @@ export async function CaseStudyGrid({
                   </p>
                   <Link
                     href={`/case-studies/${c.id}`}
-                    className="link-draw mt-5 font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink"
+                    className="link-draw mt-5 inline-flex items-center gap-1.5 font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink"
                   >
-                    View<span className="sr-only"> case study {String(i + 1).padStart(2, "0")}</span> →
+                    View<span className="sr-only"> case study {String(i + 1).padStart(2, "0")}</span>
+                    <ArrowRight aria-hidden className="size-3.5" />
                   </Link>
                 </div>
               </div>

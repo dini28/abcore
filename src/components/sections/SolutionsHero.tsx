@@ -39,7 +39,7 @@ export function SolutionsHero() {
             </motion.p>
 
             <motion.p variants={item} className="mt-5 max-w-[52ch] text-lg leading-snug text-ink">
-              Cloud platforms, production AI, cybersecurity, and custom software — delivered by senior
+              Cloud platforms, production AI, cybersecurity, and custom software, delivered by senior
               engineers against metrics your leadership can measure.
             </motion.p>
 

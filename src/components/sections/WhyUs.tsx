@@ -2,10 +2,17 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
+import { Icon } from "@/components/ui/icons";
 import { Section } from "@/components/ui/Section";
 import { Label } from "@/components/ui/Sheet";
 import { benefits } from "@/data/site";
 import { cn } from "@/lib/utils";
+
+const benefitIcons: Record<(typeof benefits)[number]["id"], string> = {
+  cloud: "cloud",
+  ai: "brain",
+  security: "shield",
+};
 
 export function WhyUs() {
   const [active, setActive] = useState(0);
@@ -36,8 +43,11 @@ export function WhyUs() {
                   selected ? "on-ink bg-ink text-canvas" : "bg-canvas text-ink hover:bg-line-solid",
                 )}
               >
-                <span className={cn("label-mono", selected && "!text-canvas")}>
-                  {String(i + 1).padStart(2, "0")}
+                <span className="flex items-center justify-between gap-4">
+                  <Icon name={benefitIcons[item.id]} className="size-5" />
+                  <span className={cn("label-mono", selected && "!text-canvas")}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
                 </span>
                 <span className="text-2xl font-bold leading-[1.05] tracking-[-0.03em]">{item.title}</span>
                 <span className="text-[18px] leading-snug">{item.body}</span>
@@ -59,7 +69,10 @@ export function WhyUs() {
               transition={{ duration: 0.3 }}
               className="relative flex h-full min-h-[360px] flex-col justify-between p-5 sm:p-8"
             >
-              <Label>Capabilities / {current.title}</Label>
+              <div className="flex items-start justify-between gap-4">
+                <Label>Capabilities / {current.title}</Label>
+                <Icon name={benefitIcons[current.id]} className="size-6" />
+              </div>
               <div>
                 <h3 className="display-title max-w-[14ch] text-ink">{current.title}</h3>
                 <p className="mt-6 max-w-[42ch] text-lg leading-snug text-ink">{current.body}</p>

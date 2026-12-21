@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CaseImagePlaceholder } from "@/components/sections/CaseImagePlaceholder";
@@ -57,8 +58,9 @@ export default async function CaseStudyPage(props: PageProps<"/case-studies/[id]
           <p className="mt-3 max-w-[60ch] text-[18px] leading-snug text-ink">
             [CHALLENGE, APPROACH, AND RESULT - add only after the client has approved publication]
           </p>
-          <Link href="/case-studies" className="link-draw mt-6 font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink">
-            ← All case studies
+          <Link href="/case-studies" className="link-draw mt-6 inline-flex items-center gap-1.5 font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink">
+            <ArrowLeft aria-hidden className="size-3.5" />
+            All case studies
           </Link>
         </div>
       </section>

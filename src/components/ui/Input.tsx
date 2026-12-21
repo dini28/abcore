@@ -1,5 +1,6 @@
 "use client";
 
+import { ChevronDown } from "lucide-react";
 import { forwardRef, useId } from "react";
 import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
@@ -119,9 +120,10 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
         >
           {label}
         </label>
-        <span aria-hidden className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 font-mono text-ink">
-          +
-        </span>
+        <ChevronDown
+          aria-hidden
+          className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-ink"
+        />
       </div>
       <ErrorText id={id} error={error} />
     </div>

@@ -9,7 +9,7 @@ export function Team() {
     <Section
       eyebrow="Team"
       title="The people behind AB core"
-      intro="Leaders across cloud, AI, security, product, and delivery — still hands-on with the work."
+      intro="Leaders across cloud, AI, security, product, and delivery, still hands-on with the work."
     >
       <RevealGroup className="grid gap-px bg-line-solid sm:grid-cols-2 lg:grid-cols-4">
         {team.map((m) => (

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Check } from "lucide-react";
 import { CTA } from "@/components/sections/CTA";
 import { Reveal } from "@/components/ui/Reveal";
 import { Cell, Label, PageHero, SpecGrid } from "@/components/ui/Sheet";
@@ -46,9 +47,7 @@ export default function ProcessPage() {
                   <ul className="mt-5 divide-y divide-line border-y border-line">
                     {step.deliverables.map((d) => (
                       <li key={d} className="flex gap-3 py-3 text-[17px] leading-snug text-ink">
-                        <span aria-hidden className="label-mono pt-[3px]">
-                          +
-                        </span>
+                        <Check aria-hidden className="mt-1 size-4 shrink-0 text-ink" />
                         {d}
                       </li>
                     ))}

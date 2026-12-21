@@ -1,6 +1,8 @@
+import { Globe, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
 import { FooterWordmark } from "@/components/layout/FooterWordmark";
 import { Newsletter } from "@/components/layout/Newsletter";
+import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/ui/SocialIcons";
 import { LEGAL_LINKS, SITE } from "@/lib/utils";
 import "./Footer.css";
 
@@ -25,11 +27,11 @@ const resources = [
 ];
 
 const social = [
-  { href: "/", label: "Website", external: false },
-  { href: SITE.social.linkedin, label: "LinkedIn", external: true },
-  { href: SITE.social.twitter, label: "Twitter", external: true },
-  { href: SITE.social.github, label: "GitHub", external: true },
-];
+  { href: "/", label: "Website", external: false, Icon: Globe },
+  { href: SITE.social.linkedin, label: "LinkedIn", external: true, Icon: LinkedinIcon },
+  { href: SITE.social.twitter, label: "Twitter", external: true, Icon: TwitterIcon },
+  { href: SITE.social.github, label: "GitHub", external: true, Icon: GithubIcon },
+] as const;
 
 function Logo() {
   return (
@@ -120,6 +122,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
             >
+              <MapPin aria-hidden className="size-3.5" />
               Direction
             </a>
           </div>
@@ -128,12 +131,14 @@ export function Footer() {
             <div className="cell">
               <h2 className="label">New business</h2>
               <a className="ft-link" href={`mailto:${SITE.email}`}>
+                <Mail aria-hidden className="size-3.5" />
                 {SITE.email}
               </a>
             </div>
             <div className="cell">
               <h2 className="label">General inquiries</h2>
               <a className="ft-link" href={`mailto:${SITE.email}`}>
+                <Mail aria-hidden className="size-3.5" />
                 {SITE.email}
               </a>
             </div>
@@ -146,10 +151,12 @@ export function Footer() {
                 <li key={l.label}>
                   {l.external ? (
                     <a className="ft-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                      <l.Icon aria-hidden className="size-3.5" />
                       {l.label}
                     </a>
                   ) : (
                     <Link className="ft-link" href={l.href}>
+                      <l.Icon aria-hidden className="size-3.5" />
                       {l.label}
                     </Link>
                   )}

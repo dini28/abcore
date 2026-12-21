@@ -32,8 +32,13 @@
   transition: color 200ms ease, background-size 200ms ease;
 }
 .site-footer .ft-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
   overflow-wrap: anywhere;
+}
+.site-footer .ft-link svg {
+  flex: none;
 }
 .site-footer .ft-link:hover,
 .site-footer .legal-link:hover .t,

@@ -7,7 +7,7 @@ export const benefits = [
   {
     id: "ai",
     title: "AI that ships",
-    body: "Production RAG, forecasting, and MLOps with evaluation harnesses — not demos that stall in a notebook.",
+    body: "Production RAG, forecasting, and MLOps with evaluation harnesses, not demos that stall in a notebook.",
   },
   {
     id: "security",

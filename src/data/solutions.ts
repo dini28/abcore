@@ -42,7 +42,7 @@ export const solutions: Solution[] = [
     name: "AI & Machine Learning",
     short: "Production-grade AI that solves a measurable business problem.",
     description:
-      "From forecasting models to LLM-powered assistants, AB core ships AI systems that are evaluated, monitored, and governed — not demos that stall in a notebook.",
+      "From forecasting models to LLM-powered assistants, AB core ships AI systems that are evaluated, monitored, and governed, not demos that stall in a notebook.",
     features: [
       "Retrieval-augmented generation over private data",
       "Demand forecasting and anomaly detection",
@@ -90,7 +90,7 @@ export const solutions: Solution[] = [
     name: "Custom Software",
     short: "Web and mobile products built by senior, product-minded engineers.",
     description:
-      "We build the software your business depends on — customer portals, internal tools, and integrations — with clean architecture, thorough testing, and a handover your team can own.",
+      "We build the software your business depends on: customer portals, internal tools, and integrations, with clean architecture, thorough testing, and a handover your team can own.",
     features: [
       "Product discovery and rapid prototyping",
       "Web, mobile, and API development",

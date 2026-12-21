@@ -12,7 +12,7 @@ export function SolutionCards() {
     <Section
       eyebrow="Solutions"
       title="Technology practices that move the needle"
-      intro="Four specialty teams under one roof — cloud, AI, security, and software. Engage one or all."
+      intro="Four specialty teams under one roof: cloud, AI, security, and software. Engage one or all."
     >
       <RevealGroup className="grid gap-px bg-line-solid sm:grid-cols-2 lg:grid-cols-4">
         {solutions.map((s, i) => (

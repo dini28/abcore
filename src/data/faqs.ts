@@ -12,7 +12,7 @@ export const faqs: Faq[] = [
   {
     question: "Do you work with startups as well as enterprises?",
     answer:
-      "Yes. AB core partners with Series A startups through Fortune 500 teams — fixed-scope projects when speed matters, dedicated squads for larger roadmaps.",
+      "Yes. AB core partners with Series A startups through Fortune 500 teams: fixed-scope projects when speed matters, dedicated squads for larger roadmaps.",
   },
   {
     question: "How do you handle security and confidentiality?",

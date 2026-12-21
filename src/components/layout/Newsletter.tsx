@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { newsletterSchema, type NewsletterInput } from "@/lib/validations";
@@ -85,17 +86,7 @@ export function Newsletter() {
           </label>
         </div>
         <button type="submit" aria-label="Subscribe" disabled={isSubmitting} style={isSubmitting ? { opacity: 0.6 } : undefined}>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="square"
-            aria-hidden="true"
-            focusable="false"
-          >
-            <path d="M3 12h17M13 5l7 7-7 7" />
-          </svg>
+          <ArrowRight aria-hidden className="size-[18px]" />
         </button>
       </form>
     </div>

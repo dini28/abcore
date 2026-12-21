@@ -17,7 +17,7 @@ export function Industries() {
     <Section
       eyebrow="Industries"
       title="Technology for regulated and fast-moving sectors"
-      intro="From fintech and healthcare to logistics and energy — we meet compliance requirements without slowing delivery."
+      intro="From fintech and healthcare to logistics and energy, we meet compliance requirements without slowing delivery."
     >
       <RevealGroup gap={0.04} className="grid grid-cols-2 gap-px bg-line-solid md:grid-cols-4">
         {industries.map((name, i) => (
@@ -35,7 +35,7 @@ export function TechStack() {
     <Section
       eyebrow="Stack & partners"
       title="Cloud platforms and tools we ship with"
-      intro="We work inside your accounts on the stack your engineers already trust — certified across the major clouds."
+      intro="We work inside your accounts on the stack your engineers already trust, certified across the major clouds."
     >
       <RevealGroup gap={0.03} className="grid grid-cols-2 gap-px bg-line-solid sm:grid-cols-3 lg:grid-cols-6">
         {techStack.map((name, i) => (

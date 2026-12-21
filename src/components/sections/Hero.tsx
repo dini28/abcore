@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import HeroStack from "@/components/sections/HeroStack";
 import { HeroWordmark } from "@/components/sections/HeroWordmark";
@@ -22,7 +23,7 @@ export function Hero() {
           <p className="display-title mt-4 max-w-[20ch] text-ink">Cloud, AI, and software that ships.</p>
 
           <p className="mt-6 max-w-[48ch] text-lg leading-snug text-ink">
-            We design, build, and operate the platforms ambitious companies run on — from cloud
+            We design, build, and operate the platforms ambitious companies run on, from cloud
             infrastructure and production AI to security and custom products.
           </p>
 
@@ -30,8 +31,9 @@ export function Hero() {
             <Button href="/contact" variant="ink">
               Talk to an engineer
             </Button>
-            <Link href="/solutions" className="link-draw font-mono text-[13px] font-medium uppercase tracking-[0.08em]">
-              Explore solutions →
+            <Link href="/solutions" className="link-draw inline-flex items-center gap-1.5 font-mono text-[13px] font-medium uppercase tracking-[0.08em]">
+              Explore solutions
+              <ArrowRight aria-hidden className="size-3.5" />
             </Link>
           </div>
         </Cell>

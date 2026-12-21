@@ -102,7 +102,7 @@ export const values = [
   {
     icon: "shield",
     title: "Integrity first",
-    text: "We say what we will do, and do what we say — including when a technical risk needs an honest call.",
+    text: "We say what we will do, and do what we say, including when a technical risk needs an honest call.",
   },
   {
     icon: "users",

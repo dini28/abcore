@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, useReducedMotion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { CircleCheck, Loader2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -14,16 +14,14 @@ function Success({ onReset }: { onReset: () => void }) {
   const reduce = useReducedMotion();
   return (
     <div role="status" className="flex min-h-[28rem] flex-col items-center justify-center text-center">
-      <svg viewBox="0 0 52 52" className="size-24" aria-hidden>
-        <motion.circle
-          cx="26" cy="26" r="24" fill="none" stroke="#1a1a1a" strokeWidth="3"
-          initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6, ease: "easeOut" }}
-        />
-        <motion.path
-          d="M14 27l8 8 16-17" fill="none" stroke="#1a1a1a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"
-          initial={{ pathLength: reduce ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: reduce ? 0 : 0.5, ease: "easeOut" }}
-        />
-      </svg>
+      <motion.div
+        aria-hidden
+        initial={reduce ? false : { opacity: 0, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.35, ease: "easeOut" }}
+      >
+        <CircleCheck className="size-24 text-ink" strokeWidth={1.25} />
+      </motion.div>
       <h3 className="display-title mt-6 text-ink">Message sent</h3>
       <p className="mt-2 max-w-sm">
         Thanks for reaching out. An AB core engineer will reply within one business day with a clear
