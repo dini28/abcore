@@ -136,6 +136,16 @@ body::after {
   outline-offset: 3px;
 }
 
+html[data-cookie-banner="open"] .back-to-top {
+  bottom: 12.5rem;
+}
+
+@media (min-width: 640px) {
+  html[data-cookie-banner="open"] .back-to-top {
+    bottom: 9.5rem;
+  }
+}
+
 /* Focus ring on inverted (ink) surfaces */
 .on-ink :focus-visible {
   outline-color: var(--color-paper);

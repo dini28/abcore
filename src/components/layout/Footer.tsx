@@ -1,8 +1,9 @@
-import { Globe, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/layout/CookieSettingsButton";
 import { FooterWordmark } from "@/components/layout/FooterWordmark";
 import { Newsletter } from "@/components/layout/Newsletter";
-import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/ui/SocialIcons";
+import { InstagramIcon, LinkedinIcon, TwitterIcon } from "@/components/ui/SocialIcons";
 import { LEGAL_LINKS, SITE } from "@/lib/utils";
 import "./Footer.css";
 
@@ -27,10 +28,9 @@ const resources = [
 ];
 
 const social = [
-  { href: "/", label: "Website", external: false, Icon: Globe },
-  { href: SITE.social.linkedin, label: "LinkedIn", external: true, Icon: LinkedinIcon },
-  { href: SITE.social.twitter, label: "Twitter", external: true, Icon: TwitterIcon },
-  { href: SITE.social.github, label: "GitHub", external: true, Icon: GithubIcon },
+  { href: SITE.social.linkedin, label: "LinkedIn", Icon: LinkedinIcon },
+  { href: SITE.social.twitter, label: "Twitter", Icon: TwitterIcon },
+  { href: SITE.social.instagram, label: "Instagram", Icon: InstagramIcon },
 ] as const;
 
 function Logo() {
@@ -149,17 +149,10 @@ export function Footer() {
             <ul className="links links--cols">
               {social.map((l) => (
                 <li key={l.label}>
-                  {l.external ? (
-                    <a className="ft-link" href={l.href} target="_blank" rel="noopener noreferrer">
-                      <l.Icon aria-hidden className="size-3.5" />
-                      {l.label}
-                    </a>
-                  ) : (
-                    <Link className="ft-link" href={l.href}>
-                      <l.Icon aria-hidden className="size-3.5" />
-                      {l.label}
-                    </Link>
-                  )}
+                  <a className="ft-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                    <l.Icon aria-hidden className="size-3.5" />
+                    {l.label}
+                  </a>
                 </li>
               ))}
             </ul>
@@ -178,6 +171,7 @@ export function Footer() {
                 <span className="t">{l.label}</span>
               </Link>
             ))}
+            <CookieSettingsButton className="legal-link" labelClassName="t" />
           </nav>
         </div>
       </div>

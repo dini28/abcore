@@ -12,7 +12,7 @@ Paths are relative to the project root (`e:\ABCD\web`).
 | `+1 (415) 555-0190` (555 number) | `src/lib/utils.ts` (`SITE.phone`) | Contact page and JSON-LD |
 | `120 Kearny Street, Suite 800, San Francisco, CA 94108` | `src/lib/utils.ts` (`SITE.address`) | Footer address and "Direction" map link |
 | `Mon-Fri, 9:00 AM - 6:00 PM PT` | `src/lib/utils.ts` (`SITE.hours`) | Contact page |
-| LinkedIn / Twitter / GitHub root URLs | `src/lib/utils.ts` (`SITE.social`) | Point at the real company profiles |
+| LinkedIn / Twitter / Instagram root URLs | `src/lib/utils.ts` (`SITE.social`) | Point at the real company profiles |
 | "Studio North" credit and `#` link | `src/components/layout/Footer.tsx` (bottom bar) | Replace or remove |
 | Company name "AB core", tagline, description | `src/lib/utils.ts` (`SITE`), `public/logo.svg`, `RingMark` in `src/components/layout/Navbar.tsx`, footer logo SVG in `Footer.tsx`, wordmark glyphs in `FooterWordmark.tsx` and `HeroWordmark.tsx` | Renaming the brand means redrawing the footer wordmark glyphs |
 | "Technology company - Est. 2012" | `src/components/sections/Hero.tsx` | Claim (founding year) |
@@ -76,8 +76,8 @@ Paths are relative to the project root (`e:\ABCD\web`).
 
 | Placeholder | Where it lives | Notes |
 | --- | --- | --- |
-| Privacy Policy, Terms & Conditions, Cookie Policy (generic, jurisdiction-neutral) | `src/data/legal.ts`, rendered by `src/components/sections/LegalPage.tsx` | Every page shows `[PLACEHOLDER - have counsel review]`. Bracketed gaps remain: dates (`[DATE]`), retention periods, governing law, analytics providers, consent mechanism |
-| Cookie statements | `src/data/legal.ts` (`cookiePolicy`) | Must match what the site actually sets |
+| Privacy Policy, Terms & Conditions, Cookie Policy | `src/data/legal.ts`, rendered by `src/components/sections/LegalPage.tsx` | Copy matches the current forms, email providers, and consent cookie. Have counsel review governing law, retention, and jurisdiction before launch |
+| Cookie consent | `src/components/layout/CookieConsent.tsx`, `src/lib/cookie-consent.ts` | Banner stores `abcore_cookie_consent`. No analytics cookies are set today; if they are added later, load them only when the stored value is `all` |
 
 ## 10. Forms and services
 

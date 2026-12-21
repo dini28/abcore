@@ -5,7 +5,7 @@ import { cookiePolicy } from "@/data/legal";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "What cookies and similar technologies the AB core website uses and how to manage them. Placeholder draft pending legal review.",
+    "What cookies and similar technologies the AB core website uses and how to manage them.",
   alternates: { canonical: "/cookies" },
 };
 
