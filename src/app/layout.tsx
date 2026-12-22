@@ -41,7 +41,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} - ${SITE.tagline}`, template: `%s | ${SITE.name}` },
   description: SITE.description,
-  icons: { icon: "/logo.svg" },
+  icons: {
+    icon: [
+      { url: "/logo-mark.svg", type: "image/svg+xml" },
+      { url: "/favicon-white.ico", sizes: "48x48", media: "(prefers-color-scheme: dark)" },
+      {
+        url: "/logo-mark-white.svg",
+        type: "image/svg+xml",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+    apple: [
+      { url: "/apple-icon.png" },
+      { url: "/apple-icon-white.png", media: "(prefers-color-scheme: dark)" },
+    ],
+  },
   openGraph: {
     type: "website",
     siteName: SITE.name,

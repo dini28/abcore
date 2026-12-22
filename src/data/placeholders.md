@@ -14,7 +14,7 @@ Paths are relative to the project root (`e:\ABCD\web`).
 | `Mon-Fri, 9:00 AM - 6:00 PM PT` | `src/lib/utils.ts` (`SITE.hours`) | Contact page |
 | LinkedIn / Twitter / Instagram root URLs | `src/lib/utils.ts` (`SITE.social`) | Point at the real company profiles |
 | "Studio North" credit and `#` link | `src/components/layout/Footer.tsx` (bottom bar) | Replace or remove |
-| Company name "AB core", tagline, description | `src/lib/utils.ts` (`SITE`), `public/logo.svg`, `RingMark` in `src/components/layout/Navbar.tsx`, footer logo SVG in `Footer.tsx`, wordmark glyphs in `FooterWordmark.tsx` and `HeroWordmark.tsx` | Renaming the brand means redrawing the footer wordmark glyphs |
+| Company name "AB core", tagline, description | `src/lib/utils.ts` (`SITE`), `public/logo-*.svg`, `src/components/brand/Logo.tsx` | Renaming the brand means replacing the SVG lockup, mark, and wordmark |
 | "Technology company - Est. 2012" | `src/components/sections/Hero.tsx` | Claim (founding year) |
 
 ## 2. Team

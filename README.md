@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/logo.svg" width="56" height="56" alt="AB core mark" />
+  <img src="public/logo-lockup.svg" width="120" height="132" alt="AB core" />
 </p>
 
 <h1 align="center">AB core</h1>
@@ -141,7 +141,7 @@ Gmail: turn on 2-Step Verification, create an [App Password](https://myaccount.g
 | Enquiry mail | `src/lib/mail.ts`, `src/app/api/contact/route.ts` |
 | Cookie consent | `src/lib/cookie-consent.ts`, `src/components/layout/CookieConsent.tsx` |
 | UI primitives | `src/components/ui/Sheet.tsx`, `Section.tsx` |
-| Logo | `public/logo.svg` |
+| Logo | `public/logo-lockup.svg`, `public/logo-mark.svg`, white variants alongside |
 | Team portraits | `public/team/*.svg` |
 | HTML prototypes | `reference/` |
 
