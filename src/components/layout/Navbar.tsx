@@ -7,16 +7,6 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn, NAV_LINKS, SITE } from "@/lib/utils";
 
-export function RingMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={cn("size-[22px]", className)} aria-hidden fill="none">
-      <circle cx="16" cy="16" r="14.5" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="16" cy="16" r="9" stroke="currentColor" strokeWidth="1.25" />
-      <circle cx="16" cy="16" r="3.25" fill="currentColor" />
-    </svg>
-  );
-}
-
 const cellLink =
   "link-draw font-mono text-[13px] font-medium uppercase tracking-[0.08em] text-ink";
 /** aria-current lives on the <Link>; this mirrors the link-draw underline onto the label. Active text stays ink (accent is only ~3.3:1). */
@@ -41,11 +31,11 @@ export function Navbar() {
       <nav aria-label="Main" className="flex h-14 items-stretch sm:h-16">
         <Link
           href="/"
+          aria-label={`${SITE.name}, home`}
           aria-current={pathname === "/" ? "page" : undefined}
-          className="font-logo flex items-center gap-2.5 border-r border-line px-5 text-[17px] font-bold uppercase tracking-[-0.02em] text-ink"
+          className="flex items-center border-r border-line px-4 sm:px-5"
         >
-          <RingMark />
-          {SITE.name}
+          <span className={cellLink}>{SITE.name}</span>
         </Link>
 
         <ul className="hidden flex-1 items-stretch divide-x divide-line lg:flex">

@@ -92,7 +92,7 @@ export const milestones = [
     text: "Reached a 98% client retention rate across 14 countries.",
   },
   {
-    year: "2025",
+    year: "2026",
     title: "Platform Studio",
     text: "Introduced reusable cloud and AI accelerators that cut time-to-launch by a third.",
   },

@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/icons";
+import { PageRail } from "@/components/ui/PageRail";
 import { Cell, Label, SpecGrid } from "@/components/ui/Sheet";
 import { solutions } from "@/data/solutions";
 import { fadeOnly, fadeUp, stagger } from "@/lib/animations";
@@ -23,8 +24,9 @@ export function SolutionsHero() {
   return (
     <section className="border-b border-line">
       <SpecGrid className="lg:grid-cols-4">
-        <Cell className="flex flex-col justify-between gap-10 lg:min-h-[420px]">
+        <Cell className="flex flex-col justify-between gap-6 lg:min-h-[420px] lg:gap-4">
           <Label>Solutions</Label>
+          <PageRail kind="solutions" />
           <Label className="hidden lg:block">Four practices / One team</Label>
         </Cell>
 

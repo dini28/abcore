@@ -1,4 +1,5 @@
 import type { ElementType, ReactNode } from "react";
+import { PageRail } from "@/components/ui/PageRail";
 import { cn } from "@/lib/utils";
 
 /**
@@ -70,8 +71,9 @@ export function PageHero({
   return (
     <section className="border-b border-line">
       <SpecGrid className="lg:grid-cols-[1fr_3fr]">
-        <Cell className="flex flex-col justify-between gap-10 lg:min-h-[320px]">
+        <Cell className="flex flex-col justify-between gap-6 lg:min-h-[420px] lg:gap-4">
           <Label>{eyebrow}</Label>
+          <PageRail eyebrow={eyebrow} />
           <Label className="hidden lg:block">AB core / Spec sheet</Label>
         </Cell>
         <Cell className="relative ruler-x px-5 py-14 sm:px-8 sm:py-20">
